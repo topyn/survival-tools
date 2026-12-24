@@ -753,6 +753,10 @@ function getRecommendation() {
     primary = 'tactical_tin';
     secondary = 'biscuits';
     reason = "You need something portable. The Tactical Tin is designed for exactly this — compact enough for a glovebox, backpack, or under the car seat. Combined with a 12-pack of biscuits stashed at home, you've covered both scenarios.";
+  } else if (budget === 'mid' && (concern === 'flood' || concern === 'supply' || (location === 'urban' && household !== 'family'))) {
+    primary = 'battle_box';
+    secondary = 'tactical_tin';
+    reason = "On a $100 to $150 budget, the Battle Box is the most complete kit in your price range. It packs 20-year shelf life food and water, basic first aid, a multi-tool and torch into one military ammo tin you can grab and go. If you'd rather have something smaller for the car or office, the Tactical Tin is the cheaper option.";
   } else if (concern === 'flood' || concern === 'supply') {
     primary = 'ready_kit';
     secondary = 'battle_box';
