@@ -685,7 +685,7 @@ const questions = [
 const products = {
   battle_box: {
     name: 'Battle Box',
-    tagline: 'Complete emergency starter kit. Everything you need for the first 72 hours, ready to grab.',
+    tagline: 'Complete emergency starter kit. Food, water, first aid and basic tools, ready to grab.',
     price: '$150',
     shipping: 'Free shipping AU-wide',
     url: 'https://survivalstorehouse.com.au/product/battle-box-long-term-survival-kit-in-authentic-military-ammo',
@@ -765,18 +765,18 @@ function getRecommendation() {
   } else if (location === 'rural' || location === 'regional') {
     primary = 'battle_box';
     secondary = 'ready_kit';
-    reason = `Living ${location === 'rural' ? 'rurally' : 'regionally'} means emergency services could be hours away. The Battle Box is built for this — complete 72-hour capability in a single compact kit. Pair it with the LifeStraw Peak add-on to the Ready Kit for full water filtration capability.`;
+    reason = `Living ${location === 'rural' ? 'rurally' : 'regionally'} means emergency services could be hours away. The Battle Box is built for this — food, water, first aid and basic tools in a single compact kit. Pair it with the LifeStraw Peak add-on to the Ready Kit for full water filtration capability.`;
     showAddon = concern === 'flood';
   } else if (budget === 'high' || household === 'family') {
     primary = 'battle_box';
     secondary = 'ready_kit';
-    reason = "For a family with a higher budget, the Battle Box is your best starting point — it's the most complete kit we offer. Adding a Ready Kit as a second household kit gives you full coverage for a family of 3–4 through any 72-hour emergency.";
+    reason = "For a family with a higher budget, the Battle Box is your best starting point — it's the most complete kit we offer. Adding a Ready Kit as a second household kit is a strong start for a family of 3–4. Store extra water as well: plan on about 10 litres per person per day.";
     showAddon = true;
   } else {
     // Default — mid budget, couple, urban, any concern
     primary = 'ready_kit';
     secondary = 'tactical_tin';
-    reason = "The Ready Kit hits the sweet spot — complete 72-hour coverage for two people in a grab-and-go MOLLE pack, with room to add the LifeStraw Peak as an add-on for water filtration. It's the kit we'd buy first.";
+    reason = "The Ready Kit hits the sweet spot — a solid base for two people in a grab-and-go MOLLE pack, with room to add the LifeStraw Peak as an add-on for water filtration. Store extra water as well. It's the kit we'd buy first.";
     showAddon = true;
   }
 
