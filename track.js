@@ -39,7 +39,7 @@
     var host = url.hostname.replace(/^www\./, '');
     var p = url.searchParams;
 
-    if (host === 'survivalstorehouse.com' || host === 'wiki.survivalstorehouse.com') {
+    if (host === 'survivalstorehouse.com.au' || host === 'survivalstorehouse.com' || host === 'wiki.survivalstorehouse.com') {
       if (p.has('utm_source')) return;
       p.set('utm_source', 'tools');
       p.set('utm_medium', medium);
