@@ -689,7 +689,7 @@ const products = {
     price: '$150',
     shipping: 'Free shipping AU-wide',
     url: 'https://survivalstorehouse.com.au/product/battle-box-long-term-survival-kit-in-authentic-military-ammo',
-    features: ['20-year shelf life food', '20-year shelf life water', 'Basic first aid kit', 'Authentic military ammo tin', 'Multi-tool & torch', 'Emergency sleeping bag'],
+    features: ['20-year shelf life food', '20-year shelf life water', 'Basic first aid kit', 'Authentic military ammo tin', 'Multi-tool & torch', 'Emergency blanket'],
     primary: true
   },
   tactical_tin: {
@@ -747,7 +747,7 @@ function getRecommendation() {
   } else if (household === 'large') {
     primary = 'battle_box';
     secondary = 'ready_kit';
-    reason = `For a larger household, the Battle Box gives you the most complete foundation. You may want to consider two kits — one Battle Box plus a Ready Kit covers a household of 5–6 people through a 72-hour emergency.`;
+    reason = `For a larger household, the Battle Box gives you the most complete foundation. For 5–6 people, a Battle Box plus a Ready Kit is a strong start. Store extra water as well: plan on about 10 litres per person per day.`;
     showAddon = true;
   } else if (location === 'mobile') {
     primary = 'tactical_tin';
