@@ -9,9 +9,12 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
+  /* Text versions of the brand colours: at least 4.5:1 on our dark green (WCAG AA) */
+  --ot:#f5954f; --rt:#ff8a8f; --bt:#7cbcf2; --pt:#bfa6ea; --ob:#b04e00; --gt:#74cfa3;
+ 
     --gd: #0d2318; --gm: #1a3a2a; --gb: #52b788;
     --or: #c85a00; --orl: #e07020;
-    --mu: rgba(255,255,255,0.5);
+    --mu: rgba(255,255,255,.78);
     --tr: all 0.2s cubic-bezier(0.4,0,0.2,1);
     --red: #e03030; --amber: #f0a500; --green: #52b788;
     --blue: #3b8bd4; --blue-dim: rgba(59,139,212,.15); --blue-border: rgba(59,139,212,.35);
@@ -23,9 +26,9 @@
 
   /* HEADER */
   .hdr { padding: 36px 0 32px; text-align: center; }
-  .hdr-brand { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: var(--gb); margin-bottom: 12px; }
+  .hdr-brand { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color:var(--gt); margin-bottom: 12px; }
   .hdr-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(40px,7vw,68px); font-weight: 900; line-height: .9; text-transform: uppercase; margin-bottom: 12px; }
-  .hdr-title span { color: var(--or); }
+  .hdr-title span { color:var(--ot); }
   .hdr-sub { font-size: 15px; font-weight: 300; color: var(--mu); line-height: 1.6; max-width: 560px; margin: 0 auto 16px; }
 
   /* LIVE INDICATOR */
@@ -33,14 +36,14 @@
   .live-pill { display: flex; align-items: center; gap: 8px; background: rgba(224,48,48,.12); border: 1px solid rgba(224,48,48,.35); border-radius: 100px; padding: 8px 18px; }
   .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: pulse 1.5s ease infinite; }
   @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
-  .live-text { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--red); }
-  .updated { font-size: 12px; color: var(--mu); }
+  .live-text { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color:var(--rt); }
+  .updated { font-size: 13px; color: var(--mu); }
 
   /* STATE SELECTOR */
   .state-bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px; }
   .state-btn { padding: 8px 16px; background: rgba(255,255,255,.04); border: 1.5px solid rgba(255,255,255,.12); border-radius: 6px; color: var(--mu); font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: var(--tr); }
   .state-btn:hover { border-color: rgba(255,255,255,.3); color: #fff; }
-  .state-btn.active { border-color: var(--or); color: var(--or); background: rgba(200,90,0,.1); }
+  .state-btn.active { border-color: var(--or); color:var(--ot); background: rgba(200,90,0,.1); }
 
   /* ALERT BANNERS */
   .alert-banner { display: none; border-radius: 8px; padding: 14px 20px; margin-bottom: 16px; }
@@ -48,7 +51,7 @@
   .alert-icon { font-size: 24px; flex-shrink: 0; }
   .alert-text { font-size: 14px; color: rgba(255,255,255,.85); line-height: 1.5; flex: 1; }
   .alert-text strong { color: #fff; }
-  .alert-link { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); text-decoration: none; white-space: nowrap; }
+  .alert-link { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color:var(--rt); text-decoration: none; white-space: nowrap; }
   .alert-link:hover { text-decoration: underline; }
 
   /* amber alert */
@@ -57,12 +60,12 @@
   /* AusAlert blue banner */
   .alert-banner.ausalert { background: var(--blue-dim); border: 1.5px solid var(--blue-border); margin-bottom: 24px; align-items: flex-start; }
   .alert-banner.ausalert .alert-text { font-size: 13px; }
-  .alert-banner.ausalert .alert-link { color: var(--blue); }
+  .alert-banner.ausalert .alert-link { color:var(--bt); }
   .ausalert-actions { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
-  .ausalert-btn { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 5px 12px; border-radius: 4px; transition: var(--tr); }
-  .ausalert-btn.primary { background: rgba(59,139,212,.2); border: 1px solid rgba(59,139,212,.5); color: var(--blue); }
+  .ausalert-btn { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 5px 12px; border-radius: 4px; transition: var(--tr); }
+  .ausalert-btn.primary { background: rgba(59,139,212,.2); border: 1px solid rgba(59,139,212,.5); color:var(--bt); }
   .ausalert-btn.primary:hover { background: rgba(59,139,212,.35); }
-  .ausalert-btn.secondary { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.15); color: rgba(255,255,255,.65); }
+  .ausalert-btn.secondary { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.15); color:rgba(255,255,255,.78); }
   .ausalert-btn.secondary:hover { background: rgba(255,255,255,.1); color: #fff; }
 
   /* GRID */
@@ -73,33 +76,33 @@
   .card:hover { border-color: rgba(255,255,255,.18); transform: translateY(-2px); }
   .card-top { padding: 16px 18px 14px; border-bottom: 1px solid rgba(255,255,255,.06); }
   .card-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-  .card-type { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; }
-  .card-type.fire    { background: rgba(224,85,32,.15);  color: #e05520; }
-  .card-type.flood   { background: rgba(59,139,212,.15); color: #3b8bd4; }
-  .card-type.weather { background: rgba(123,94,167,.15); color: #9b7ec7; }
-  .card-type.cyclone { background: rgba(200,90,0,.15);   color: #c85a00; }
+  .card-type { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; }
+  .card-type.fire    { background: rgba(224,85,32,.15);  color: #ff9068; }
+  .card-type.flood   { background: rgba(59,139,212,.15); color: #7cbcf2; }
+  .card-type.weather { background: rgba(123,94,167,.15); color: #bfa6ea; }
+  .card-type.cyclone { background: rgba(200,90,0,.15);   color: #f5954f; }
   .card-type.all     { background: rgba(82,183,136,.15); color: #52b788; }
   .card-type.fuel    { background: rgba(240,165,0,.15);  color: #f0a500; }
-  .card-type.new     { background: rgba(59,139,212,.2);  color: #5ba8e0; border: 1px solid rgba(59,139,212,.3); }
+  .card-type.new     { background: rgba(59,139,212,.2);  color: #7cbcf2; border: 1px solid rgba(59,139,212,.3); }
   .card-state { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; color: var(--mu); letter-spacing: .06em; }
   .card-title { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; line-height: 1.1; margin-bottom: 4px; }
-  .card-desc { font-size: 12px; font-weight: 300; color: var(--mu); line-height: 1.5; }
+  .card-desc { font-size: 13px; font-weight: 300; color: var(--mu); line-height: 1.5; }
   .card-bottom { padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .card-status { display: flex; align-items: center; gap: 7px; font-size: 12px; color: rgba(255,255,255,.65); }
+  .card-status { display: flex; align-items: center; gap: 7px; font-size: 13px; color:rgba(255,255,255,.78); }
   .status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
   .status-dot.live     { background: var(--green); animation: pulse 2s ease infinite; }
   .status-dot.official { background: var(--gb); }
-  .card-link { display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px; background: rgba(200,90,0,.12); border: 1px solid rgba(200,90,0,.3); border-radius: 5px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--or); text-decoration: none; transition: var(--tr); white-space: nowrap; }
+  .card-link { display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px; background: rgba(200,90,0,.12); border: 1px solid rgba(200,90,0,.3); border-radius: 5px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color:var(--ot); text-decoration: none; transition: var(--tr); white-space: nowrap; }
   .card-link:hover { background: rgba(200,90,0,.22); }
 
   /* APP SECTION */
   .app-section { background: rgba(82,183,136,.06); border: 1.5px solid rgba(82,183,136,.2); border-radius: 10px; padding: 20px 24px; margin-bottom: 28px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
   .app-icon { font-size: 36px; flex-shrink: 0; }
   .app-content { flex: 1; min-width: 200px; }
-  .app-title { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--gb); margin-bottom: 6px; }
-  .app-text { font-size: 13px; color: rgba(255,255,255,.7); line-height: 1.55; }
+  .app-title { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color:var(--gt); margin-bottom: 6px; }
+  .app-text { font-size: 13px; color:rgba(255,255,255,.78); line-height: 1.55; }
   .app-links { display: flex; gap: 10px; flex-wrap: wrap; }
-  .app-link { padding: 8px 16px; background: var(--gm); border: 1.5px solid var(--gb); border-radius: 5px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gb); text-decoration: none; transition: var(--tr); }
+  .app-link { padding: 8px 16px; background: var(--gm); border: 1.5px solid var(--gb); border-radius: 5px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color:var(--gt); text-decoration: none; transition: var(--tr); }
   .app-link:hover { background: rgba(82,183,136,.15); }
 
   /* PREPAREDNESS SECTION */
@@ -110,11 +113,11 @@
   .prep-card:hover { border-color: rgba(200,90,0,.4); background: rgba(200,90,0,.06); transform: translateY(-1px); }
   .prep-card-icon { font-size: 24px; margin-bottom: 8px; }
   .prep-card-title { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #fff; margin-bottom: 4px; }
-  .prep-card-desc { font-size: 12px; color: var(--mu); line-height: 1.4; }
+  .prep-card-desc { font-size: 13px; color: var(--mu); line-height: 1.4; }
 
   /* DISCLAIMER */
-  .disclaimer { margin-top: 32px; font-size: 11px; color: rgba(255,255,255,.3); line-height: 1.7; text-align: center; }
-  .disclaimer a { color: rgba(255,255,255,.45); }
+  .disclaimer { margin-top: 32px; font-size: 12px; color:rgba(255,255,255,.78); line-height: 1.7; text-align: center; }
+  .disclaimer a { color:rgba(255,255,255,.78); }
 
   @media (max-width: 500px) {
     .grid { grid-template-columns: 1fr; }
@@ -130,12 +133,12 @@
   <div style="background:rgba(0,0,0,.25);border-bottom:1px solid rgba(255,255,255,.07);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:10;">
     <a href="https://tools.survivalstorehouse.com" style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#52b788;text-decoration:none;">← All Tools</a>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
-      <a href="https://tools.survivalstorehouse.com/my-area.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;">📍 My Area</a>
-      <a href="https://tools.survivalstorehouse.com/checklist.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;">✅ Checklist</a>
-      <a href="https://tools.survivalstorehouse.com/kit_builder.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;">🎯 Kit Finder</a>
-      <a href="https://tools.survivalstorehouse.com/timeline.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;">📅 History</a>
-      <a href="https://tools.survivalstorehouse.com/emergency_dashboard.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;">🚨 Dashboard</a>
-      <a href="https://survivalstorehouse.com.au/" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.35);text-decoration:none;" target="_blank" rel="noopener">Shop →</a>
+      <a href="https://tools.survivalstorehouse.com/my-area.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);text-decoration:none;">📍 My Area</a>
+      <a href="https://tools.survivalstorehouse.com/checklist.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);text-decoration:none;">✅ Checklist</a>
+      <a href="https://tools.survivalstorehouse.com/kit_builder.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);text-decoration:none;">🎯 Kit Finder</a>
+      <a href="https://tools.survivalstorehouse.com/timeline.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);text-decoration:none;">📅 History</a>
+      <a href="https://tools.survivalstorehouse.com/emergency_dashboard.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);text-decoration:none;">🚨 Dashboard</a>
+      <a href="https://survivalstorehouse.com.au/" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);text-decoration:none;" target="_blank" rel="noopener">Shop →</a>
     </div>
   </div>
 
@@ -169,18 +172,11 @@
       <button class="state-btn" onclick="filterState('NAT',this)">National</button>
     </div>
 
-    <!-- ACTIVE CONDITIONS BANNER -->
-    <div class="alert-banner amber show">
-      <div class="alert-icon">⚠️</div>
-      <div class="alert-text"><strong>Active conditions — May 2026.</strong> Cyclone Narelle recovery ongoing in QLD, NT and WA. National fuel shortage — supply disruptions continue in some regions. Check official sources below for your area.</div>
-      <a href="https://www.nema.gov.au" class="alert-link" target="_blank" rel="noopener">National Alert →</a>
-    </div>
-
     <!-- AUSALERT BANNER -->
     <div class="alert-banner ausalert show">
       <div class="alert-icon">📱</div>
       <div class="alert-text">
-        <strong>New — AusAlert launches October 2026.</strong> Australia's new national emergency warning system uses cell-broadcast technology to reach every compatible phone within 160m of a tower — even when mobile networks are congested, replacing the old SMS system. <strong>National test: Monday 27 July 2026 at 2pm AEST.</strong> Every compatible phone in Australia will receive a test alert. No action needed — it is a test.
+        <strong>AusAlert is now live.</strong> Australia's national warning system started on 1 October 2026. It sends emergency messages to compatible phones near an emergency, and they can still get through when mobile networks are busy. Your phone needs to be switched on, out of aeroplane mode and in range of a 4G or 5G tower. Keep its software up to date too. States can still send SMS warnings through the older Emergency Alert system.
         <div class="ausalert-actions">
           <a href="https://www.ausalert.gov.au" target="_blank" rel="noopener" class="ausalert-btn primary">About AusAlert →</a>
           <a href="https://wiki.survivalstorehouse.com/wiki/AusAlert_and_the_Australian_Warning_System" target="_blank" rel="noopener" class="ausalert-btn secondary">Wiki guide →</a>
@@ -196,7 +192,7 @@
         <div class="card-top">
           <div class="card-meta"><span class="card-type new">New 2026</span><span class="card-state">National</span></div>
           <div class="card-title">AusAlert</div>
-          <div class="card-desc">Australia's new cell-broadcast emergency warning system — reaches every compatible phone within 160m of a tower simultaneously, even when networks are congested. Replaces the old SMS system. Fully operational October 2026.</div>
+          <div class="card-desc">Australia's national warning system, live since 1 October 2026. Sends emergency messages to compatible phones near an emergency, even when mobile networks are busy. It will eventually replace the older SMS system, Emergency Alert.</div>
         </div>
         <div class="card-bottom">
           <div class="card-status"><div class="status-dot official"></div>Official — NEMA</div>
@@ -264,18 +260,6 @@
         </div>
       </div>
 
-      <div class="card" data-states="NAT">
-        <div class="card-top">
-          <div class="card-meta"><span class="card-type fuel">Fuel</span><span class="card-state">National</span></div>
-          <div class="card-title">FuelMap Australia</div>
-          <div class="card-desc">Live fuel availability map across Australia. During supply crises, shows which stations have stock before you drive there.</div>
-        </div>
-        <div class="card-bottom">
-          <div class="card-status"><div class="status-dot live"></div>Live updates</div>
-          <a href="https://www.fuelmap.com.au" class="card-link" target="_blank" rel="noopener">Open →</a>
-        </div>
-      </div>
-
       <!-- NSW -->
       <div class="card" data-states="NSW">
         <div class="card-top">
@@ -285,7 +269,7 @@
         </div>
         <div class="card-bottom">
           <div class="card-status"><div class="status-dot live"></div>Live updates</div>
-          <a href="https://www.rfs.nsw.gov.au/fire-information/fires-near-me" class="card-link" target="_blank" rel="noopener">Open →</a>
+          <a href="https://www.nsw.gov.au/emergency/hazards-near-me-app" class="card-link" target="_blank" rel="noopener">Open →</a>
         </div>
       </div>
 
@@ -309,7 +293,7 @@
         </div>
         <div class="card-bottom">
           <div class="card-status"><div class="status-dot live"></div>Live warnings</div>
-          <a href="https://www.ses.nsw.gov.au/news/warnings" class="card-link" target="_blank" rel="noopener">Open →</a>
+          <a href="https://www.hazardwatch.gov.au" class="card-link" target="_blank" rel="noopener">Open →</a>
         </div>
       </div>
 
@@ -409,7 +393,7 @@
         </div>
         <div class="card-bottom">
           <div class="card-status"><div class="status-dot live"></div>Live warnings</div>
-          <a href="https://www.alertsa.com.au" class="card-link" target="_blank" rel="noopener">Open →</a>
+          <a href="https://alert.sa.gov.au" class="card-link" target="_blank" rel="noopener">Open →</a>
         </div>
       </div>
 
@@ -435,7 +419,7 @@
         </div>
         <div class="card-bottom">
           <div class="card-status"><div class="status-dot live"></div>Live warnings</div>
-          <a href="https://securent.nt.gov.au/warnings" class="card-link" target="_blank" rel="noopener">Open →</a>
+          <a href="https://securent.nt.gov.au/current-warnings" class="card-link" target="_blank" rel="noopener">Open →</a>
         </div>
       </div>
 

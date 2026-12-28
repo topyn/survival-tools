@@ -10,6 +10,9 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
+  /* Text versions of the brand colours: at least 4.5:1 on our dark green (WCAG AA) */
+  --ot:#f5954f; --rt:#ff8a8f; --bt:#7cbcf2; --pt:#bfa6ea; --ob:#b04e00; --gt:#74cfa3;
+ 
     --green-deep: #0d2318;
     --green-mid: #1a3a2a;
     --green-light: #2d6a4f;
@@ -19,7 +22,7 @@
     --cream: #f4f1eb;
     --cream-dark: #e8e3d8;
     --white: #ffffff;
-    --text-muted: rgba(255,255,255,0.55);
+    --text-muted: rgba(255,255,255,.78);
     --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -68,7 +71,7 @@
     font-weight: 700;
     letter-spacing: 0.25em;
     text-transform: uppercase;
-    color: var(--green-bright);
+    color:var(--gt);
     margin-bottom: 16px;
   }
 
@@ -82,7 +85,7 @@
     margin-bottom: 16px;
   }
 
-  .header-title span { color: var(--orange); }
+  .header-title span { color:var(--ot); }
 
   .header-sub {
     font-size: 16px;
@@ -115,7 +118,7 @@
   .progress-step.done { background: var(--green-bright); }
 
   .progress-label {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
     color: var(--text-muted);
     letter-spacing: 0.1em;
@@ -139,7 +142,7 @@
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--orange);
+    color:var(--ot);
     margin-bottom: 10px;
   }
 
@@ -245,7 +248,7 @@
     transition: var(--transition);
     position: relative;
     z-index: 1;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .option.selected .option-check {
@@ -283,7 +286,7 @@
   .btn-next {
     flex: 1;
     padding: 16px 28px;
-    background: var(--orange);
+    background: var(--ob);
     border: none;
     border-radius: 6px;
     color: var(--white);
@@ -330,7 +333,7 @@
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--green-bright);
+    color:var(--gt);
     margin-bottom: 16px;
   }
 
@@ -343,7 +346,7 @@
     margin-bottom: 12px;
   }
 
-  .result-title span { color: var(--orange); }
+  .result-title span { color:var(--ot); }
 
   .result-subtitle {
     font-size: 15px;
@@ -378,11 +381,11 @@
 
   .product-recommended {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--orange);
+    color:var(--ot);
     margin-bottom: 6px;
   }
 
@@ -407,7 +410,7 @@
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 36px;
     font-weight: 900;
-    color: var(--orange);
+    color:var(--ot);
     white-space: nowrap;
     line-height: 1;
   }
@@ -455,7 +458,7 @@
   .btn-shop {
     flex: 1;
     padding: 14px 20px;
-    background: var(--orange);
+    background: var(--ob);
     border: none;
     border-radius: 6px;
     color: var(--white);
@@ -476,7 +479,7 @@
   .btn-shop.secondary {
     background: transparent;
     border: 1.5px solid rgba(200,90,0,0.4);
-    color: var(--orange);
+    color:var(--ot);
   }
 
   .btn-shop.secondary:hover {
@@ -513,7 +516,7 @@
   }
 
   .addon-desc {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-muted);
     line-height: 1.4;
   }
@@ -522,12 +525,12 @@
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 20px;
     font-weight: 800;
-    color: var(--green-bright);
+    color:var(--gt);
     white-space: nowrap;
   }
 
   .addon-rrp {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--text-muted);
     text-decoration: line-through;
     text-align: right;
@@ -583,7 +586,7 @@
   .quiz-footer {
     text-align: center;
     padding: 24px 0 40px;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-muted);
     border-top: 1px solid rgba(255,255,255,0.06);
     margin-top: 16px;
@@ -603,12 +606,12 @@
   <div style="background:rgba(0,0,0,.25);border-bottom:1px solid rgba(255,255,255,.07);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:10;">
     <a href="https://tools.survivalstorehouse.com" style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#52b788;text-decoration:none;">← All Tools</a>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
-      <a href="https://tools.survivalstorehouse.com/my-area.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;">📍 My Area</a>
-      <a href="https://tools.survivalstorehouse.com/checklist.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;">✅ Checklist</a>
-      <a href="https://tools.survivalstorehouse.com/kit_builder.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;">🎯 Kit Finder</a>
-      <a href="https://tools.survivalstorehouse.com/timeline.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;">📅 History</a>
-      <a href="https://tools.survivalstorehouse.com/emergency_dashboard.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;">🚨 Dashboard</a>
-      <a href="https://survivalstorehouse.com.au/" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.35);text-decoration:none;" target="_blank" rel="noopener">Shop →</a>
+      <a href="https://tools.survivalstorehouse.com/my-area.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);text-decoration:none;">📍 My Area</a>
+      <a href="https://tools.survivalstorehouse.com/checklist.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);text-decoration:none;">✅ Checklist</a>
+      <a href="https://tools.survivalstorehouse.com/kit_builder.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);text-decoration:none;">🎯 Kit Finder</a>
+      <a href="https://tools.survivalstorehouse.com/timeline.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);text-decoration:none;">📅 History</a>
+      <a href="https://tools.survivalstorehouse.com/emergency_dashboard.html" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);text-decoration:none;">🚨 Dashboard</a>
+      <a href="https://survivalstorehouse.com.au/" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);text-decoration:none;" target="_blank" rel="noopener">Shop →</a>
     </div>
   </div>
 
@@ -841,12 +844,12 @@ function render() {
         <div class="product-card">
           <div class="product-card-header">
             <div>
-              <div class="product-recommended" style="color:var(--green-bright)">Also consider</div>
+              <div class="product-recommended" style="color:var(--gt)">Also consider</div>
               <div class="product-name">${sec.name}</div>
               <div class="product-tagline">${sec.tagline}</div>
             </div>
             <div>
-              <div class="product-price" style="color:var(--green-bright)">${sec.price}<span>${sec.shipping}</span></div>
+              <div class="product-price" style="color:var(--gt)">${sec.price}<span>${sec.shipping}</span></div>
             </div>
           </div>
           <div class="product-features">
@@ -863,8 +866,8 @@ function render() {
       </div>
 
       <div class="quiz-footer">
-        Questions? Email us at <a href="mailto:sales@survivalstorehouse.com" style="color:var(--green-bright)">sales@survivalstorehouse.com</a>
-        or visit <a href="https://survivalstorehouse.com.au/" style="color:var(--green-bright)" target="_blank" rel="noopener">survivalstorehouse.com.au</a><br>
+        Questions? Email us at <a href="mailto:sales@survivalstorehouse.com" style="color:var(--gt)">sales@survivalstorehouse.com</a>
+        or visit <a href="https://survivalstorehouse.com.au/" style="color:var(--gt)" target="_blank" rel="noopener">survivalstorehouse.com.au</a><br>
         Australian owned since 2009 · Erina, NSW Central Coast · Free shipping Australia-wide
       </div>
     `;
