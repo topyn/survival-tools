@@ -1998,7 +1998,9 @@ function showOutcome(id) {
       ? (poor.length === 1 ? 'One choice is' : poor.length + ' choices are') + ' worth another look. The “Learn why” links in your story explain them.'
       : 'Good choices. Most of them were easier because they were decided early.',
     guides: [...poor.map(e => e.learn), SCENARIO_GUIDE[scenKey], 'leave'],
-    next: ['plan_builder.html', 'Plan Builder', 'helps you decide all this before the day.'],
+    next: scenKey === 'blackout'
+      ? ['blackout_planner.html', 'Blackout Planner', 'turns this into a plan for your own home.']
+      : ['plan_builder.html', 'Plan Builder', 'helps you decide all this before the day.'],
     gear
   });
 

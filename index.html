@@ -172,7 +172,7 @@ body::before { content:''; position:fixed; inset:0; background:
       Prepare.<br>
       <span class="line2">Not panic.</span>
     </h1>
-    <p class="hero-sub">Seven free interactive tools to help ordinary Australians understand their risk, check their readiness and plan ahead. No account. No email. No purchase required.</p>
+    <p class="hero-sub">Eight free interactive tools to help ordinary Australians understand their risk, check their readiness and plan ahead. No account. No email. No purchase required.</p>
     <div class="hero-badges">
       <div class="badge"><div class="badge-dot"></div>100% free</div>
       <div class="badge"><div class="badge-dot"></div>No sign-up required</div>
@@ -282,7 +282,23 @@ body::before { content:''; position:fixed; inset:0; background:
     </a>
   </div>
 
-  <!-- Row 4: Kit Finder + Disaster History + Emergency Dashboard -->
+  <!-- Row 4: Blackout Planner — full width -->
+  <div style="margin-bottom:16px">
+    <a href="blackout_planner.html" class="tool-card featured">
+      <div class="card-tag tag-free">New</div>
+      <div class="card-icon">🔦</div>
+      <div class="card-title">Blackout Planner</div>
+      <div class="card-desc">See what stops working when the power goes out, and when. Get a plan for your home with real clock times.</div>
+      <div class="card-features">
+        <div class="card-feature">When fridge and freezer food stops being safe</div>
+        <div class="card-feature">Steps for medical equipment, medicine and babies</div>
+        <div class="card-feature">One plan to print for the fridge</div>
+      </div>
+      <div class="card-cta">Plan for a blackout <span class="card-cta-arrow">→</span></div>
+    </a>
+  </div>
+
+  <!-- Row 5: Kit Finder + Disaster History + Emergency Dashboard -->
   <div class="tools-grid-3">
 
     <a href="kit_builder.html" class="tool-card">
@@ -391,7 +407,7 @@ body::before { content:''; position:fixed; inset:0; background:
 // Show which tools this person has tried. Read from this browser only.
 (function () {
   if (!window.SSNext) return;
-  const order = [['my-area','My Area'],['plan_builder','Plan Builder'],['checklist','72-Hour Checklist'],['scenario','Survival Simulator'],
+  const order = [['my-area','My Area'],['plan_builder','Plan Builder'],['checklist','72-Hour Checklist'],['blackout_planner','Blackout Planner'],['scenario','Survival Simulator'],
     ['timeline','Disaster History'],['emergency_dashboard','Emergency Dashboard'],['kit_builder','Kit Finder']];
   const tried = SSNext.tried(), used = order.filter(t => tried[t[0]]), next = order.find(t => !tried[t[0]]);
   if (!used.length) return;
