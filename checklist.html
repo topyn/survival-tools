@@ -63,6 +63,7 @@
   /* ITEMS */
   .item { display:flex; align-items:flex-start; gap:12px; padding:9px 18px; cursor:pointer; transition:background .15s; }
   .item:hover { background:rgba(255,255,255,.03); }
+  .item:focus-visible, .cat-hdr:focus-visible { outline:2px solid var(--ot); outline-offset:-2px; }
   .chk { width:21px; height:21px; border-radius:5px; border:1.5px solid rgba(255,255,255,.2); flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:var(--tr); margin-top:1px; font-size:13px; }
   .item.on .chk { background:var(--gb); border-color:var(--gb); color:#0d2318; }
   .item-body { flex:1; }
@@ -274,7 +275,13 @@ const cats = [
   ]},
 ];
 
+// Ticks are kept in this browser only, so the list is still here next visit.
+const STORE='ss_checklist';
 let ticked = {};
+try { ticked = JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e) {}
+function saveTicks() { try { localStorage.setItem(STORE, JSON.stringify(ticked)); } catch(e) {} }
+// Enter or Space works like a click for people using a keyboard or screen reader.
+function onKey(e, fn) { if(e.key==='Enter'||e.key===' ') { e.preventDefault(); fn(); } }
 
 const total = cats.reduce((s,c)=>s+c.items.length,0);
 const countTicked = ()=>Object.values(ticked).filter(Boolean).length;
@@ -319,18 +326,21 @@ function toggle(cname,i) {
   const k=cname+'_'+i;
   ticked[k]=!ticked[k];
   const el=document.getElementById('it_'+k);
-  if(el) el.classList.toggle('on',ticked[k]);
+  if(el) { el.classList.toggle('on',ticked[k]); el.setAttribute('aria-checked',!!ticked[k]); }
+  saveTicks();
   updateScore();
 }
 
 function toggleCat(ci) {
-  document.querySelector('.cat[data-ci="'+ci+'"]').classList.toggle('open');
+  const cat=document.querySelector('.cat[data-ci="'+ci+'"]');
+  const open=cat.classList.toggle('open');
+  cat.querySelector('.cat-hdr').setAttribute('aria-expanded',open);
 }
 
 function render() {
   document.getElementById('clwrap').innerHTML=cats.map((c,ci)=>`
     <div class="cat" data-ci="${ci}">
-      <div class="cat-hdr" onclick="toggleCat(${ci})">
+      <div class="cat-hdr" role="button" tabindex="0" aria-expanded="${ci===0}" onclick="toggleCat(${ci})" onkeydown="onKey(event,()=>toggleCat(${ci}))">
         <span class="cat-icon">${c.icon}</span>
         <span class="cat-name">${c.name}</span>
         <span class="cat-prog" id="cp${ci}">0/${c.items.length}</span>
@@ -338,7 +348,7 @@ function render() {
       </div>
       <div class="cat-items">
         ${c.items.map((it,i)=>`
-          <div class="item" id="it_${c.name}_${i}" onclick="toggle('${c.name}',${i})">
+          <div class="item${ticked[c.name+'_'+i]?' on':''}" id="it_${c.name}_${i}" role="checkbox" tabindex="0" aria-checked="${!!ticked[c.name+'_'+i]}" onclick="toggle('${c.name}',${i})" onkeydown="onKey(event,()=>toggle('${c.name}',${i}))">
             <div class="chk">✓</div>
             <div class="item-body">
               <div class="item-name">${it.n}</div>
@@ -352,8 +362,10 @@ function render() {
 }
 
 function resetAll() {
+  if(countTicked() && !confirm('Clear every tick and start again?')) return;
   ticked={};
-  document.querySelectorAll('.item').forEach(el=>el.classList.remove('on'));
+  saveTicks();
+  document.querySelectorAll('.item').forEach(el=>{ el.classList.remove('on'); el.setAttribute('aria-checked','false'); });
   updateScore();
 }
 

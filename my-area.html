@@ -146,14 +146,10 @@ body::before { content:''; position:fixed; inset:0; background: radial-gradient(
 .hazard-row { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.05); }
 .hazard-row:last-child { border-bottom:none; }
 .hazard-icon { font-size:20px; flex-shrink:0; width:28px; text-align:center; }
-.hazard-name { font-size:13px; font-weight:500; flex:1; }
-.hazard-bar-wrap { flex:1; height:6px; background:rgba(255,255,255,.08); border-radius:3px; overflow:hidden; max-width:120px; }
-.hazard-bar { height:100%; border-radius:3px; transition:width .6s ease; }
-.bar-low { background:var(--gb); }
-.bar-med { background:var(--amber); }
-.bar-high { background:var(--or); }
-.bar-vhigh { background:var(--red); }
-
+.hazard-text { flex:1; }
+.hazard-name { font-size:14px; font-weight:500; }
+.hazard-note { font-size:12px; color:var(--mu); line-height:1.4; margin-top:2px; }
+.hazard-row .status-pill { white-space:nowrap; }
 /* FUEL */
 .fuel-station { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.05); }
 .fuel-station:last-child { border-bottom:none; }
@@ -203,7 +199,7 @@ body::before { content:''; position:fixed; inset:0; background: radial-gradient(
   <div class="hdr">
     <div class="hdr-brand">Survival Storehouse Australia — Est. 2009</div>
     <h1 class="hdr-title">My Area<br><span>Preparedness</span><br>Dashboard</h1>
-    <p class="hdr-sub">Enter your suburb or postcode. Get live weather, air quality, UV index, local hazard risk profile and fuel prices — all in one place.</p>
+    <p class="hdr-sub">Enter your suburb or postcode. Get the weather, UV index, hazards to plan for, and links to live warnings, air quality and fuel prices.</p>
   </div>
 
   <!-- MODE TABS -->
@@ -239,7 +235,7 @@ body::before { content:''; position:fixed; inset:0; background: radial-gradient(
       </div>
       <button class="search-btn" id="travel-btn" onclick="doTravel()">Plan Trip</button>
     </div>
-    <div class="search-hint">Uses 10-year historical averages for that exact time of year — not a live forecast</div>
+    <div class="search-hint">Averages for your dates over the last 10 years — not a forecast</div>
   </div>
 
   <div class="error-box" id="error-box"></div>
@@ -258,6 +254,9 @@ body::before { content:''; position:fixed; inset:0; background: radial-gradient(
       <div class="loc-time" id="loc-time"></div>
     </div>
 
+    <div class="card-lg" id="weather-down" style="display:none">The weather service is not answering right now. Everything below still works. For the forecast, see <a href="https://www.bom.gov.au" target="_blank" rel="noopener" style="color:var(--gt)">bom.gov.au</a>.</div>
+
+    <div id="weather-block">
     <!-- WEATHER HERO -->
     <div class="section-title">☁️ Current Conditions</div>
     <div class="card-lg">
@@ -283,12 +282,12 @@ body::before { content:''; position:fixed; inset:0; background: radial-gradient(
           <div class="card-sub" id="w-winddir"></div>
         </div>
         <div class="card" style="padding:12px 14px">
-          <div class="card-label">🌧 Rain today</div>
+          <div class="card-label">🌧 Rain to come today</div>
           <div class="card-value" id="w-rain">--<span class="card-unit">mm</span></div>
         </div>
         <div class="card" style="padding:12px 14px">
-          <div class="card-label">👁 Visibility</div>
-          <div class="card-value" id="w-vis">--<span class="card-unit">km</span></div>
+          <div class="card-label">☁️ Cloud</div>
+          <div class="card-value" id="w-cloud">--<span class="card-unit">%</span></div>
         </div>
       </div>
     </div>
@@ -298,35 +297,36 @@ body::before { content:''; position:fixed; inset:0; background: radial-gradient(
     <div class="grid-2" style="margin-bottom:14px">
       <div class="card-lg" style="margin-bottom:0">
         <div class="card-icon">☀️</div>
-        <div class="card-label">UV Index</div>
+        <div class="card-label">UV Index now (clear sky)</div>
         <div class="card-value" id="uv-val">--</div>
         <div style="margin-top:8px" id="uv-pill"></div>
         <div class="card-sub" id="uv-advice" style="margin-top:8px"></div>
       </div>
       <div class="card-lg" style="margin-bottom:0">
         <div class="card-icon">🌫️</div>
-        <div class="card-label">Air Quality (PM2.5)</div>
-        <div class="card-value" id="aq-val">--<span class="card-unit">µg/m³</span></div>
-        <div style="margin-top:8px" id="aq-pill"></div>
-        <div class="card-sub" id="aq-advice" style="margin-top:8px"></div>
+        <div class="card-label">Air quality</div>
+        <div class="card-sub" style="margin-top:8px">Smoke can change by the hour. Check the live readings from your state:</div>
+        <a id="aq-link" href="#" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;color:var(--gt);font-size:14px"></a>
       </div>
     </div>
 
     <!-- 7-DAY FORECAST -->
     <div class="section-title">📅 7-Day Forecast</div>
     <div class="forecast" id="forecast"></div>
+    <div style="font-size:12px;color:var(--mu);margin:-4px 0 14px">Today's numbers cover the rest of the day.</div>
+    </div><!-- /weather-block -->
 
     <!-- HAZARD RISK -->
-    <div class="section-title">⚠️ Local Hazard Risk Profile</div>
+    <div class="section-title">⚠️ What to Plan For Here</div>
     <div class="card-lg" id="hazard-card">
       <div id="hazard-rows"></div>
       <div style="font-size:12px;color:var(--mu);margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)">
-        Risk profiles are based on geographic location, climate zone and historical hazard data. Always check your state emergency service for live warnings.
+        This is a general guide for the region, not a rating of your address. Your council and state fire service have maps that show the risk at your home. For live warnings, use the official links below.
       </div>
     </div>
 
     <!-- FUEL PRICES -->
-    <div class="section-title" id="fuel-section-title">⛽ Local Fuel Prices</div>
+    <div class="section-title" id="fuel-section-title">⛽ Live Fuel Prices</div>
     <div class="card-lg" id="fuel-card">
       <div id="fuel-rows"></div>
     </div>
@@ -361,7 +361,7 @@ body::before { content:''; position:fixed; inset:0; background: radial-gradient(
       <a href="https://survivalstorehouse.com/disaster-history" class="link-card">
         <span class="link-card-arrow">→</span>
         <div class="link-card-title">Disaster History</div>
-        <div class="link-card-desc">Every major Australian emergency since 2000</div>
+        <div class="link-card-desc">Major Australian emergencies since 2000</div>
       </a>
       <a href="https://wiki.survivalstorehouse.com" class="link-card">
         <span class="link-card-arrow">→</span>
@@ -404,11 +404,11 @@ body::before { content:''; position:fixed; inset:0; background: radial-gradient(
         <div class="card-value" id="tv-rain">--<span class="card-unit">mm</span></div>
       </div>
       <div class="card" style="padding:12px 14px">
-        <div class="card-label">☀️ UV Index</div>
-        <div class="card-value" id="tv-uv">--</div>
+        <div class="card-label">🔥 Hottest day in 10 years</div>
+        <div class="card-value" id="tv-hottest">--</div>
       </div>
       <div class="card" style="padding:12px 14px">
-        <div class="card-label">💨 Avg wind</div>
+        <div class="card-label">💨 Top wind, usual day</div>
         <div class="card-value" id="tv-wind">--<span class="card-unit">km/h</span></div>
       </div>
       <div class="card" style="padding:12px 14px">
@@ -423,11 +423,11 @@ body::before { content:''; position:fixed; inset:0; background: radial-gradient(
     <div class="section-title">🎒 What to Pack</div>
     <div class="pack-grid" id="tv-pack"></div>
 
-    <div class="section-title">⚠️ Hazard Risk Profile</div>
+    <div class="section-title">⚠️ What to Plan For There</div>
     <div class="card-lg" id="tv-hazard-card">
       <div id="tv-hazard-rows"></div>
       <div style="font-size:12px;color:var(--mu);margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)">
-        Hazard profiles are based on geographic location and climate zone. Check emergency services for live conditions before and during travel.
+        This is a general guide for the region. Check the emergency services below for live conditions before and during travel.
       </div>
     </div>
 
@@ -470,9 +470,8 @@ body::before { content:''; position:fixed; inset:0; background: radial-gradient(
   </div><!-- /travel-results -->
 
   <div class="disclaimer">
-    Weather data: Open-Meteo (open-meteo.com) · Air quality: CAMS European forecasts via Open-Meteo<br>
-    Fuel data: NSW FuelCheck (api.nsw.gov.au) for NSW/TAS · Other states: representative averages<br>
-    Hazard profiles: Geoscience Australia, state emergency agencies<br>
+    Weather: <a href="https://www.met.no/en" target="_blank" rel="noopener" style="color:inherit">MET Norway</a> (CC BY 4.0) · Trip averages: <a href="https://open-meteo.com" target="_blank" rel="noopener" style="color:inherit">Open-Meteo</a><br>
+    Place search: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap contributors</a><br>
     In an emergency call <strong>000</strong> · survivalstorehouse.com · Australian owned since 2009
   </div>
 
@@ -486,62 +485,68 @@ document.addEventListener('DOMContentLoaded', function() {
   if(tl) tl.addEventListener('keydown', e => { if(e.key==='Enter') doTravel(); });
 });
 
-const WEATHER_CODES = {
-  0:'Clear sky', 1:'Mainly clear', 2:'Partly cloudy', 3:'Overcast',
-  45:'Foggy', 48:'Icy fog',
-  51:'Light drizzle', 53:'Drizzle', 55:'Heavy drizzle',
-  61:'Light rain', 63:'Rain', 65:'Heavy rain',
-  71:'Light snow', 73:'Snow', 75:'Heavy snow',
-  77:'Snow grains', 80:'Light showers', 81:'Showers', 82:'Heavy showers',
-  85:'Snow showers', 86:'Heavy snow showers',
-  95:'Thunderstorm', 96:'Thunderstorm with hail', 99:'Thunderstorm with heavy hail'
-};
-
-const WEATHER_ICONS = {
-  0:'☀️', 1:'🌤️', 2:'⛅', 3:'☁️',
-  45:'🌫️', 48:'🌫️',
-  51:'🌦️', 53:'🌦️', 55:'🌧️',
-  61:'🌦️', 63:'🌧️', 65:'🌧️',
-  71:'🌨️', 73:'❄️', 75:'❄️', 77:'🌨️',
-  80:'🌦️', 81:'🌧️', 82:'⛈️',
-  95:'⛈️', 96:'⛈️', 99:'⛈️'
-};
+// MET Norway symbol names, e.g. "lightrainshowers_day" (day/night suffix removed)
+function describeSymbol(code) {
+  const c = (code || '').replace(/_.*/, '');
+  if(c.includes('thunder')) return { text:'Thunderstorms', icon:'⛈️' };
+  if(c.includes('snow') || c.includes('sleet')) return { text:c.includes('sleet') ? 'Sleet' : 'Snow', icon:'🌨️' };
+  if(c.includes('rain')) {
+    const how = c.startsWith('light') ? 'Light ' : c.startsWith('heavy') ? 'Heavy ' : '';
+    const what = c.includes('showers') ? 'showers' : 'rain';
+    const text = how + what;
+    return { text:text[0].toUpperCase() + text.slice(1), icon:c.startsWith('light') ? '🌦️' : '🌧️' };
+  }
+  return { clearsky:{text:'Clear sky',icon:'☀️'}, fair:{text:'Mostly clear',icon:'🌤️'},
+    partlycloudy:{text:'Partly cloudy',icon:'⛅'}, cloudy:{text:'Cloudy',icon:'☁️'}, fog:{text:'Fog',icon:'🌫️'} }[c]
+    || { text:'', icon:'🌤️' };
+}
 
 const WIND_DIRS = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
 
 function windDir(deg) { return WIND_DIRS[Math.round(deg/22.5) % 16]; }
 
+// Rough fallback, only used when the address search does not name a state.
 function getState(lat, lon) {
-  if(lat < -43.5) return 'TAS';
-  if(lat > -29 && lon > 129) return 'QLD';
-  if(lat > -26 && lon < 129) return 'NT';
-  if(lon < 129 && lat < -26) return 'WA';
-  if(lat < -34.5 && lon > 140.9 && lat > -38.5) return 'VIC';
-  if(lon > 140.9 && lat < -29 && lat > -37.5) return 'NSW';
-  if(lon > 129 && lon < 141 && lat < -26) return 'SA';
-  if(lon > 149 && lat > -35.5 && lat < -35.2) return 'ACT';
-  return 'NSW';
+  if(lat < -39.5) return 'TAS';
+  if(lon < 129) return 'WA';
+  if(lat > -26) return lon < 138 ? 'NT' : 'QLD';
+  if(lon < 141) return 'SA';
+  if(lat > -29) return 'QLD';
+  if(lat < -35.1 && lat > -35.9 && lon > 148.7 && lon < 149.4) return 'ACT';
+  return lat < -36 ? 'VIC' : 'NSW';
 }
 
+// What to plan for in this part of Australia. This is a guide by region, NOT a
+// rating of an address, so it never tells anyone a serious hazard is "low".
 function getHazardProfile(lat, lon, state) {
-  const isNorth = lat > -25;
-  const isFarNorth = lat > -20;
-  const isCoastal = lon < 118 || lon > 150 || (lon > 146 && lat > -28);
-  const isCycloneZone = isFarNorth || (isNorth && (state==='QLD'||state==='NT'||state==='WA'));
-  const isBushfireZone = state==='NSW'||state==='VIC'||state==='SA'||state==='ACT'||(state==='QLD'&&!isFarNorth);
-
+  const nearCoastNorth = lat > -20 || (lat > -26 && (lon > 145 || lon < 117));
+  const cycloneFringe = lat > -29.5 && (lon > 149 || lon < 117);
+  const cyclone = nearCoastNorth ? 'High' : cycloneFringe ? 'Medium' : 'Low';
   return [
-    { icon:'🌀', name:'Cyclone', level: isCycloneZone ? (isFarNorth?'High':'Medium') : 'Low' },
-    { icon:'🔥', name:'Bushfire', level: isBushfireZone ? 'High' : (isNorth?'Medium':'Low') },
-    { icon:'🌊', name:'Flooding', level: (state==='QLD'||state==='NSW') ? 'High' : 'Medium' },
-    { icon:'☀️', name:'Extreme heat', level: isNorth ? 'High' : (state==='SA'||state==='WA'?'High':'Medium') },
-    { icon:'🌊', name:'Storm surge', level: isCoastal ? 'Medium' : 'Low' },
-    { icon:'🏔️', name:'Earthquake', level: state==='WA'?'Medium':'Low' },
+    { icon:'🔥', name:'Bushfire and grassfire', level:'High', note:'Any home near bush, grass or farmland. Embers and grassfires can reach suburbs too.' },
+    { icon:'🌊', name:'Flooding', level:'High', note:'Look up your address on your council flood map. Flash floods can happen away from rivers.' },
+    { icon:'☀️', name:'Extreme heat', level:state==='TAS' ? 'Medium' : 'High', note:'Heatwaves kill more Australians than any other natural hazard.' },
+    { icon:'⛈️', name:'Severe storms', level:'High', note:'Damaging wind, hail and power cuts can happen anywhere.' },
+    { icon:'🌀', name:'Cyclone', level:cyclone, note:
+      cyclone==='High' ? 'Season runs November to April. Know your evacuation zone.' :
+      cyclone==='Medium' ? 'Less often than further north, but cyclones do reach this far south.' :
+      'Unlikely to hit directly, but the leftovers can bring heavy rain and flooding.' },
+    { icon:'🌊', name:'Storm surge', level:state==='ACT' ? 'Low' : nearCoastNorth ? 'High' : 'Medium', note:'Only if you live near the coast or a tidal river. Ask your council about evacuation zones.' },
+    { icon:'🏔️', name:'Earthquake', level:'Medium', note:'Rare but possible anywhere in Australia.' },
   ];
 }
 
-function levelToWidth(l) { return {Low:20,Medium:50,High:80,'Very High':100}[l]||20; }
-function levelToClass(l) { return {Low:'bar-low',Medium:'bar-med',High:'bar-high','Very High':'bar-vhigh'}[l]||'bar-low'; }
+const LEVEL_WORDS = { High:'Plan for it', Medium:'Possible', Low:'Less likely' };
+
+function hazardRowsHtml(hazards) {
+  return hazards.map(h => `
+      <div class="hazard-row">
+        <div class="hazard-icon">${h.icon}</div>
+        <div class="hazard-text"><div class="hazard-name">${h.name}</div><div class="hazard-note">${h.note}</div></div>
+        <div>${pill(levelToPill(h.level), LEVEL_WORDS[h.level])}</div>
+      </div>`).join('');
+}
+
 function levelToPill(l) { return {Low:'pill-green',Medium:'pill-amber',High:'pill-orange','Very High':'pill-red'}[l]||'pill-green'; }
 
 function uvClass(uv) {
@@ -550,14 +555,6 @@ function uvClass(uv) {
   if(uv<=7) return {pill:'pill-orange',label:'High',advice:'Protection essential — sunscreen SPF 30+, hat, seek shade.'};
   if(uv<=10) return {pill:'pill-red',label:'Very High',advice:'Extra protection needed — reduce time in sun between 10am–4pm.'};
   return {pill:'pill-red',label:'Extreme',advice:'Avoid sun exposure — if outdoors, maximum protection essential.'};
-}
-
-function aqClass(pm) {
-  if(pm<=12) return {pill:'pill-green',label:'Good',advice:'Air quality is satisfactory — no health concerns.'};
-  if(pm<=35) return {pill:'pill-amber',label:'Moderate',advice:'Acceptable quality — sensitive individuals may experience effects.'};
-  if(pm<=55) return {pill:'pill-orange',label:'Unhealthy for sensitive groups',advice:'People with respiratory issues should limit outdoor activity.'};
-  if(pm<=150) return {pill:'pill-red',label:'Unhealthy',advice:'Everyone may experience health effects — limit outdoor exposure.'};
-  return {pill:'pill-red',label:'Very unhealthy',advice:'Health alert — avoid outdoor activity, use N95 masks.'};
 }
 
 function tempClass(t) {
@@ -640,27 +637,48 @@ function showError(msg) {
   el.style.display = 'block';
 }
 
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+// Looks a place up with OpenStreetMap, tries once more if that fails, then uses a
+// second search service. Returns null only when the place really was not found.
 async function geocodeAU(q) {
-  try {
-    const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q + ', Australia')}&countrycodes=au&format=json&limit=5&addressdetails=1`;
-    const r = await fetch(url, { headers: { 'Accept-Language': 'en' } });
-    const d = await r.json();
-    if(d && d.length) {
-      const best = d[0];
+  const pc = q.match(/\b(\d{4})\b/);
+  const where = pc ? 'postalcode=' + pc[1] : 'featureType=settlement&q=' + encodeURIComponent(q + ', Australia');
+  const url = `https://nominatim.openstreetmap.org/search?${where}&countrycodes=au&format=json&limit=1&addressdetails=1&accept-language=en`;
+  for(let attempt = 0; attempt < 2; attempt++) {
+    try {
+      if(attempt) await wait(1100);
+      const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      const best = (await r.json())[0];
+      if(!best) return null;
       const addr = best.address || {};
-      const name = addr.suburb || addr.town || addr.city || addr.village || addr.county || addr.state_district || best.display_name.split(',')[0];
-      const state = addr.state || '';
-      return {
-        latitude: parseFloat(best.lat),
-        longitude: parseFloat(best.lon),
-        name: name.trim(),
-        admin1: state,
-        admin1_code: stateNameToCode(state)
-      };
-    }
-  } catch(e) { console.error('Geocoding error:', e); }
-  return null;
+      return makePlace(parseFloat(best.lat), parseFloat(best.lon),
+        pc ? 'Postcode ' + pc[1] : best.name || best.display_name.split(',')[0],
+        addr.state || addr.territory, (addr['ISO3166-2-lvl4'] || '').replace('AU-',''));
+    } catch(e) { console.warn('Place search failed:', e); }
+  }
+  try {
+    const r = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=10&lang=en&bbox=112,-44,154,-10${pc ? '' : '&osm_tag=place'}`, { signal: AbortSignal.timeout(8000) });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const hit = (await r.json()).features.find(f => f.properties.countrycode === 'AU');
+    if(!hit) return null;
+    const [lon, lat] = hit.geometry.coordinates;
+    return makePlace(lat, lon, pc ? 'Postcode ' + pc[1] : hit.properties.name, hit.properties.state, '');
+  } catch(e) {
+    console.warn('Backup place search failed:', e);
+    throw new Error('The place search is not answering right now. Please try again in a minute.');
+  }
 }
+
+function makePlace(lat, lon, name, stateName, code) {
+  const state = LINK_STATES.includes(code) ? code : stateNameToCode(stateName) || getState(lat, lon);
+  return { latitude: lat, longitude: lon, name: name.trim(), admin1: stateName || state, admin1_code: state };
+}
+
+const LINK_STATES = ['NSW','VIC','QLD','WA','SA','TAS','NT','ACT'];
+const TIME_ZONES = { NSW:'Australia/Sydney', VIC:'Australia/Melbourne', QLD:'Australia/Brisbane', WA:'Australia/Perth',
+  SA:'Australia/Adelaide', TAS:'Australia/Hobart', NT:'Australia/Darwin', ACT:'Australia/Sydney' };
 
 function stateNameToCode(name) {
   const map = {
@@ -668,7 +686,7 @@ function stateNameToCode(name) {
     'Western Australia':'WA','South Australia':'SA','Tasmania':'TAS',
     'Northern Territory':'NT','Australian Capital Territory':'ACT'
   };
-  return map[name] || 'NSW';
+  return map[name] || null;
 }
 
 async function doSearch() {
@@ -686,81 +704,28 @@ async function doSearch() {
     const stateCode = (loc.admin1_code || getState(lat, lon)).replace('AU-','');
 
     showLoading('Getting live weather...');
-    const [wxRes, aqRes] = await Promise.all([
-      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,precipitation,weather_code,visibility&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,uv_index_max,precipitation_probability_max&timezone=auto&forecast_days=7`),
-      fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=pm2_5,uv_index&timezone=auto`)
-    ]);
-    const wx = await wxRes.json();
-    const aq = await aqRes.json();
+    // Hazards and official links must still show if the weather service is down.
+    let wx = null;
+    try { wx = await getWeather(lat, lon, TIME_ZONES[stateCode]); }
+    catch(e) { console.warn('Weather failed:', e); }
 
     hideLoading();
     document.getElementById('results').style.display = 'block';
 
-    // Location header
     document.getElementById('loc-name').textContent = locName;
     document.getElementById('loc-coords').textContent = `${lat.toFixed(4)}°, ${lon.toFixed(4)}°`;
-    document.getElementById('loc-time').innerHTML = `Live data<br><span style="color:rgba(255,255,255,.78)">${new Date().toLocaleString('en-AU',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span>`;
+    document.getElementById('loc-time').innerHTML = `Forecast loaded<br><span style="color:rgba(255,255,255,.78)">${new Date().toLocaleString('en-AU',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span>`;
 
-    // Current weather
-    const cur = wx.current;
-    const code = cur.weather_code;
-    const temp = Math.round(cur.temperature_2m);
-    const feels = Math.round(cur.apparent_temperature);
-    document.getElementById('w-temp').innerHTML = temp + '<span class="card-unit">°C</span>';
-    document.getElementById('w-desc').textContent = WEATHER_CODES[code] || 'Unknown';
-    document.getElementById('w-feels').textContent = `Feels like ${feels}°C`;
-    document.getElementById('w-icon').textContent = WEATHER_ICONS[code] || '🌤️';
-    document.getElementById('w-pill').innerHTML = pill(tempClass(temp), temp >= 38 ? 'Extreme heat' : temp >= 30 ? 'Hot' : temp >= 20 ? 'Warm' : temp >= 10 ? 'Cool' : 'Cold');
-    document.getElementById('w-humid').innerHTML = Math.round(cur.relative_humidity_2m) + '<span class="card-unit">%</span>';
-    document.getElementById('w-wind').innerHTML = Math.round(cur.wind_speed_10m) + '<span class="card-unit">km/h</span>';
-    document.getElementById('w-winddir').textContent = windDir(cur.wind_direction_10m);
-    document.getElementById('w-rain').innerHTML = (cur.precipitation||0).toFixed(1) + '<span class="card-unit">mm</span>';
-    document.getElementById('w-vis').innerHTML = ((cur.visibility||10000)/1000).toFixed(1) + '<span class="card-unit">km</span>';
+    document.getElementById('weather-block').style.display = wx ? '' : 'none';
+    document.getElementById('weather-down').style.display = wx ? 'none' : '';
+    if(wx) showWeather(wx);
 
-    // UV
-    const uvDay = wx.daily.uv_index_max ? wx.daily.uv_index_max[0] : null;
-    const uvCur = aq.current?.uv_index ?? uvDay ?? 0;
-    const uvInfo = uvClass(Math.round(uvCur));
-    document.getElementById('uv-val').textContent = Math.round(uvCur);
-    document.getElementById('uv-pill').innerHTML = pill(uvInfo.pill, uvInfo.label);
-    document.getElementById('uv-advice').textContent = uvInfo.advice;
+    const aq = AIR_QUALITY[stateCode];
+    document.getElementById('aq-link').href = aq.url;
+    document.getElementById('aq-link').textContent = aq.title + ' →';
 
-    // Air Quality
-    const pm = aq.current?.pm2_5 ?? 0;
-    const aqInfo = aqClass(pm);
-    document.getElementById('aq-val').innerHTML = pm.toFixed(1) + '<span class="card-unit">µg/m³</span>';
-    document.getElementById('aq-pill').innerHTML = pill(aqInfo.pill, aqInfo.label);
-    document.getElementById('aq-advice').textContent = aqInfo.advice;
-
-    // 7-day forecast
-    const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-    const fcHtml = wx.daily.time.map((d,i) => {
-      const dt = new Date(d+'T12:00:00');
-      const dayName = i===0 ? 'Today' : days[dt.getDay()];
-      const rain = wx.daily.precipitation_probability_max?.[i] ?? 0;
-      return `<div class="fc-day">
-        <div class="fc-name">${dayName}</div>
-        <div class="fc-icon">${WEATHER_ICONS[wx.daily.weather_code[i]]||'🌤️'}</div>
-        <div class="fc-hi">${Math.round(wx.daily.temperature_2m_max[i])}°</div>
-        <div class="fc-lo">${Math.round(wx.daily.temperature_2m_min[i])}°</div>
-        ${rain>20?`<div class="fc-rain">💧${rain}%</div>`:''}
-      </div>`;
-    }).join('');
-    document.getElementById('forecast').innerHTML = fcHtml;
-
-    // Hazard profile
-    const hazards = getHazardProfile(lat, lon, stateCode);
-    document.getElementById('hazard-rows').innerHTML = hazards.map(h => `
-      <div class="hazard-row">
-        <div class="hazard-icon">${h.icon}</div>
-        <div class="hazard-name">${h.name}</div>
-        <div class="hazard-bar-wrap"><div class="hazard-bar ${levelToClass(h.level)}" style="width:${levelToWidth(h.level)}%"></div></div>
-        <div>${pill(levelToPill(h.level), h.level)}</div>
-      </div>`).join('');
-
-    // Fuel prices
-    showFuel(stateCode, lat, lon);
-
+    document.getElementById('hazard-rows').innerHTML = hazardRowsHtml(getHazardProfile(lat, lon, stateCode));
+    showFuel(stateCode);
 
     // State links
     const links = getStateLinks(stateCode);
@@ -779,83 +744,91 @@ async function doSearch() {
   document.getElementById('search-btn').disabled = false;
 }
 
-async function showFuel(state, lat, lon) {
-  const fuelEl = document.getElementById('fuel-rows');
-  const titleEl = document.getElementById('fuel-section-title');
+// Forecast from MET Norway (free for any use with credit, CC BY 4.0).
+async function getWeather(lat, lon, tz) {
+  const r = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${lat.toFixed(3)}&lon=${lon.toFixed(3)}`, { signal: AbortSignal.timeout(12000) });
+  if(!r.ok) throw new Error('HTTP ' + r.status);
+  const series = (await r.json()).properties.timeseries;
+  const dayKey = t => new Date(t).toLocaleDateString('en-CA', { timeZone: tz });
+  const hourOf = t => +new Date(t).toLocaleString('en-AU', { timeZone: tz, hour:'2-digit', hourCycle:'h23' });
+  const now = Date.now();
+  const cur = series.filter(p => new Date(p.time) <= now).pop() || series[0];
 
-  if(state==='NSW'||state==='TAS') {
-    titleEl.textContent = '⛽ Live Fuel Prices — ' + (state==='NSW'?'NSW':'Tasmania');
-    fuelEl.innerHTML = `<div style="font-size:13px;color:var(--mu);padding:8px 0">
-      Loading live prices from NSW FuelCheck...
-    </div>`;
-    try {
-      const token = await getNSWToken();
-      if(!token) throw new Error('no token');
-      const priceRes = await fetch(`https://api.onegov.nsw.gov.au/FuelPriceCheck/v2/fuel/prices/bylocation?latitude=${lat}&longitude=${lon}&radius=5&fueltype=P95`, {
-        headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'apikey': 'TmtUbGpFVlhBbGlpVkFmYW5Yb0dEN2lFZUFTRUVLMzM6NUlFWU9Wbk5zeUpBc0o2V' }
-      });
-      const pd = await priceRes.json();
-      if(pd.stations && pd.stations.length) {
-        const prices = pd.stations.slice(0,3);
-        fuelEl.innerHTML = prices.map(s => `
-          <div class="fuel-station">
-            <div>
-              <div class="fuel-type">P95</div>
-              <div style="font-size:12px;color:var(--mu)">${s.name}, ${s.suburb}</div>
-            </div>
-            <div class="fuel-price">${(s.price/10).toFixed(1)}<span class="fuel-unit">¢/L</span></div>
-          </div>`).join('') + `<div class="fuel-note">Live prices from <a href="https://www.fuelcheck.nsw.gov.au" target="_blank">NSW FuelCheck</a> · Updated in real time</div>`;
-        return;
-      }
-    } catch(e) {}
-    showRepresentativeFuel(state, fuelEl, titleEl);
-  } else {
-    showRepresentativeFuel(state, fuelEl, titleEl);
+  const days = {};
+  let covered = 0; // stops hourly and 6-hourly rain being counted twice
+  for(const p of series) {
+    const t = new Date(p.time).getTime(), next = p.data.next_1_hours || p.data.next_6_hours, hours = p.data.next_1_hours ? 1 : 6;
+    const d = days[dayKey(p.time)] = days[dayKey(p.time)] || { key:dayKey(p.time), temps:[], rain:0, symbol:null, best:99 };
+    d.temps.push(p.data.instant.details.air_temperature);
+    const six = p.data.next_6_hours && p.data.next_6_hours.details;
+    if(six && six.air_temperature_max != null && dayKey(t + 5.9*3600e3) === d.key) d.temps.push(six.air_temperature_max, six.air_temperature_min);
+    if(next && t >= covered) { d.rain += next.details.precipitation_amount || 0; covered = t + hours*3600e3; }
+    const off = Math.abs(hourOf(p.time) - 12); // the symbol nearest midday stands for the day
+    if(next && off < d.best) { d.best = off; d.symbol = (p.data.next_6_hours || next).summary.symbol_code; }
   }
+  const list = Object.values(days).filter(d => d.symbol).slice(0, 7);
+  const d0 = cur.data.instant.details;
+  const soon = cur.data.next_1_hours || cur.data.next_6_hours;
+  return { temp:d0.air_temperature, feels:d0.apparent_air_temperature, humidity:d0.relative_humidity, wind:d0.wind_speed*3.6,
+    windFrom:d0.wind_from_direction, cloud:d0.cloud_area_fraction, uv:d0.ultraviolet_index_clear_sky,
+    symbol:soon.summary.symbol_code, rainToday:list[0].rain, days:list };
 }
 
-async function getNSWToken() {
-  try {
-    const r = await fetch('https://api.onegov.nsw.gov.au/oauth/client_credential/accesstoken?grant_type=client_credentials', {
-      method: 'GET',
-      headers: { 'Authorization': 'Basic VG10VWxqRVZYQWxpaVZBZmFuWG9HRDdpRWVBU0VFSzMzOjVJRVlPVm5Oc3lKQXNKNlc=' }
-    });
-    const d = await r.json();
-    return d.access_token || null;
-  } catch(e) { return null; }
+function showWeather(w) {
+  const set = (id, html) => { document.getElementById(id).innerHTML = html; };
+  const temp = Math.round(w.temp), sky = describeSymbol(w.symbol);
+  set('w-temp', temp + '<span class="card-unit">°C</span>');
+  set('w-desc', sky.text);
+  set('w-feels', w.feels == null ? '' : `Feels like ${Math.round(w.feels)}°C`);
+  set('w-icon', sky.icon);
+  set('w-pill', pill(tempClass(temp), temp >= 38 ? 'Extreme heat' : temp >= 30 ? 'Hot' : temp >= 20 ? 'Warm' : temp >= 10 ? 'Cool' : 'Cold'));
+  set('w-humid', Math.round(w.humidity) + '<span class="card-unit">%</span>');
+  set('w-wind', Math.round(w.wind) + '<span class="card-unit">km/h</span>');
+  set('w-winddir', windDir(w.windFrom));
+  set('w-rain', w.rainToday.toFixed(1) + '<span class="card-unit">mm</span>');
+  set('w-cloud', Math.round(w.cloud) + '<span class="card-unit">%</span>');
+
+  const uv = Math.round(w.uv || 0), uvInfo = uvClass(uv);
+  set('uv-val', uv);
+  set('uv-pill', pill(uvInfo.pill, uvInfo.label));
+  set('uv-advice', uvInfo.advice);
+
+  const names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  set('forecast', w.days.map((d,i) => `<div class="fc-day">
+        <div class="fc-name">${i===0 ? 'Today' : names[new Date(d.key+'T12:00:00').getDay()]}</div>
+        <div class="fc-icon">${describeSymbol(d.symbol).icon}</div>
+        <div class="fc-hi">${Math.round(Math.max(...d.temps))}°</div>
+        <div class="fc-lo">${Math.round(Math.min(...d.temps))}°</div>
+        ${d.rain>=1?`<div class="fc-rain">💧${Math.round(d.rain)}mm</div>`:''}
+      </div>`).join(''));
 }
 
-function showRepresentativeFuel(state, fuelEl, titleEl) {
-  // Representative prices by state based on AIP weekly data
-  const prices = {
-    NSW: {p91:219.5,p95:229.3,diesel:198.7,source:'NSW FuelCheck',link:'https://www.fuelcheck.nsw.gov.au'},
-    VIC: {p91:221.3,p95:231.8,diesel:197.2,source:'Servo Saver VIC',link:'https://www.servowatch.com.au'},
-    QLD: {p91:215.8,p95:226.4,diesel:194.3,source:'QLDTraffic',link:'https://www.qldtraffic.qld.gov.au'},
-    WA:  {p91:212.4,p95:222.9,diesel:191.8,source:'FuelWatch WA',link:'https://www.fuelwatch.wa.gov.au'},
-    SA:  {p91:223.7,p95:234.1,diesel:200.4,source:'FuelPriceAU',link:'https://www.petrolspy.com.au'},
-    TAS: {p91:224.5,p95:235.2,diesel:202.1,source:'NSW FuelCheck (TAS)',link:'https://www.fuelcheck.nsw.gov.au'},
-    NT:  {p91:238.6,p95:249.3,diesel:212.5,source:'NT pricing',link:'https://www.petrolspy.com.au'},
-    ACT: {p91:218.9,p95:229.6,diesel:197.8,source:'FuelPriceAU',link:'https://www.petrolspy.com.au'},
-  };
-  const p = prices[state] || prices.NSW;
-  titleEl.textContent = '⛽ Fuel Prices — ' + state + ' (State Average)';
-  fuelEl.innerHTML = `
+const AIR_QUALITY = {
+  NSW:{title:'NSW air quality',url:'https://www.airquality.nsw.gov.au'},
+  VIC:{title:'EPA Victoria',url:'https://www.epa.vic.gov.au'},
+  QLD:{title:'Queensland air quality',url:'https://apps.des.qld.gov.au/air-quality/'},
+  WA:{title:'WA air quality index',url:'https://www.der.wa.gov.au/your-environment/air/air-quality-index'},
+  SA:{title:'EPA South Australia air quality',url:'https://www.epa.sa.gov.au/environmental_info/air_quality'},
+  TAS:{title:'EPA Tasmania',url:'https://epa.tas.gov.au'},
+  NT:{title:'NT EPA',url:'https://ntepa.nt.gov.au'},
+  ACT:{title:'ACT air quality',url:'https://www.act.gov.au/environment/air-quality'},
+};
+
+// Prices change daily, so link to the live services instead of showing old numbers.
+function showFuel(state) {
+  const official = {
+    NSW:['FuelCheck NSW','https://www.fuelcheck.nsw.gov.au'], ACT:['FuelCheck NSW','https://www.fuelcheck.nsw.gov.au'],
+    TAS:['FuelCheck TAS','https://www.fuelcheck.tas.gov.au'], VIC:['Servo Saver Victoria','https://service.vic.gov.au/find-services/transport-and-driving/servo-saver'],
+    WA:['FuelWatch WA','https://www.fuelwatch.wa.gov.au'], NT:['MyFuel NT','https://myfuelnt.nt.gov.au'],
+  }[state];
+  const rows = [];
+  if(official) rows.push([official[0], 'Official government prices', official[1]]);
+  rows.push(['PetrolSpy', 'Prices near you, Australia-wide', 'https://petrolspy.com.au']);
+  document.getElementById('fuel-rows').innerHTML = rows.map(r => `
     <div class="fuel-station">
-      <div class="fuel-type">ULP 91</div>
-      <div class="fuel-price">${p.p91.toFixed(1)}<span class="fuel-unit">¢/L</span></div>
-    </div>
-    <div class="fuel-station">
-      <div class="fuel-type">P95</div>
-      <div class="fuel-price">${p.p95.toFixed(1)}<span class="fuel-unit">¢/L</span></div>
-    </div>
-    <div class="fuel-station">
-      <div class="fuel-type">Diesel</div>
-      <div class="fuel-price">${p.diesel.toFixed(1)}<span class="fuel-unit">¢/L</span></div>
-    </div>
-    <div class="fuel-note">
-      State average prices as at April 2026 — AIP weekly data. For live station-by-station prices visit
-      <a href="${p.link}" target="_blank">${p.source} →</a>
-    </div>`;
+      <div><div class="fuel-type">${r[0]}</div><div style="font-size:12px;color:var(--mu)">${r[1]}</div></div>
+      <a href="${r[2]}" target="_blank" rel="noopener" style="margin-left:auto;color:var(--gt);font-size:14px">See prices →</a>
+    </div>`).join('');
 }
 
 function switchMode(mode) {
@@ -887,10 +860,9 @@ function getSeason(month) {
   return { name:'Spring', icon:'🌸', desc:'Warming up across the country. Fire danger season begins in the south. Storm season building in the north.' };
 }
 
-function getPackingList(avgHi, avgLo, avgRain, uvAvg, state, month) {
+function getPackingList(avgHi, avgLo, avgRain, state, month) {
   const items = [];
-  if(avgHi >= 35) items.push({icon:'🧴',title:'High-SPF sunscreen',desc:'UV is extreme — reapply every 2 hours'});
-  else if(uvAvg >= 6) items.push({icon:'🧴',title:'Sunscreen SPF 50+',desc:'UV is high — daily protection essential'});
+  items.push({icon:'🧴',title:'Sunscreen SPF 50+',desc:'Use it whenever the UV index is 3 or higher'});
   if(avgHi >= 30) items.push({icon:'🎩',title:'Wide-brim hat',desc:'Sun protection for extended outdoor time'});
   if(avgRain > 3) items.push({icon:'☂️',title:'Rain jacket or poncho',desc:`Average ${avgRain.toFixed(1)}mm/day — expect rain`});
   if(avgLo < 10) items.push({icon:'🧥',title:'Warm layers',desc:`Nights average ${avgLo.toFixed(0)}°C — warm jacket essential`});
@@ -932,44 +904,45 @@ async function doTravel() {
     const locName = loc.name + (loc.admin1 ? ', '+loc.admin1 : '');
     const state = (loc.admin1_code||getState(lat,lon)).replace('AU-','');
 
-    // Build historical date ranges — fetch same dates from last 3 years for averaging
-    showLoading('Fetching 3 years of historical data...');
-    const years = [2025, 2024, 2023];
-    const allFetches = years.map(yr => {
-      const s = yr + '-' + fromStr.slice(5);
-      const toDateAdj = new Date(yr + '-' + toStr.slice(5));
-      toDateAdj.setDate(toDateAdj.getDate() + 1);
-      const e = toDateAdj.toISOString().slice(0,10);
-      return fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${s}&end_date=${e}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,windspeed_10m_max,uv_index_max&timezone=auto`);
-    });
-    const responses = await Promise.all(allFetches);
-    const datasets = await Promise.all(responses.map(r => r.json()));
+    // The same dates in each of the last 10 years. Dates are built by counting days
+    // from the arrival date, so trips that cross New Year work.
+    showLoading('Fetching 10 years of historical data...');
+    const iso = d => d.toISOString().slice(0,10);
+    const [, mm, dd] = fromStr.split('-').map(Number);
+    const lastYear = new Date().getFullYear() - 1;
+    const results = await Promise.allSettled(Array.from({length:10}, async (_, k) => {
+      const start = new Date(Date.UTC(lastYear - k, mm-1, dd));
+      const end = new Date(start); end.setUTCDate(end.getUTCDate() + tripDays - 1);
+      const r = await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${iso(start)}&end_date=${iso(end)}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto`);
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }));
+    const datasets = results.filter(r => r.status === 'fulfilled' && r.value.daily).map(r => r.value);
+    if(datasets.length < 5) throw new Error('The weather history service is not answering right now. Please try again in a minute.');
 
     // Average across years
-    const ref = datasets[0].daily;
-    const nDays = Math.min(ref.time.length, tripDays);
-    const avgs = { hi:[], lo:[], rain:[], wind:[], uv:[] };
+    const nDays = tripDays;
+    const avgs = { hi:[], lo:[], rain:[], wind:[], wet:[] };
 
     for(let i=0; i<nDays; i++) {
       const hiVals = datasets.map(d => d.daily.temperature_2m_max?.[i]).filter(v=>v!=null);
       const loVals = datasets.map(d => d.daily.temperature_2m_min?.[i]).filter(v=>v!=null);
       const rainVals = datasets.map(d => d.daily.precipitation_sum?.[i]).filter(v=>v!=null);
-      const windVals = datasets.map(d => d.daily.windspeed_10m_max?.[i]).filter(v=>v!=null);
-      const uvVals = datasets.map(d => d.daily.uv_index_max?.[i]).filter(v=>v!=null);
+      const windVals = datasets.map(d => d.daily.wind_speed_10m_max?.[i]).filter(v=>v!=null);
       const avg = arr => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : null;
       avgs.hi.push(avg(hiVals));
       avgs.lo.push(avg(loVals));
       avgs.rain.push(avg(rainVals));
       avgs.wind.push(avg(windVals));
-      avgs.uv.push(avg(uvVals));
+      avgs.wet.push(rainVals.filter(v=>v>=1).length / (rainVals.length||1));
     }
 
     const meanHi = avgs.hi.reduce((a,b)=>a+b,0)/avgs.hi.length;
     const meanLo = avgs.lo.reduce((a,b)=>a+b,0)/avgs.lo.length;
     const meanRain = avgs.rain.reduce((a,b)=>a+b,0)/avgs.rain.length;
     const meanWind = avgs.wind.reduce((a,b)=>a+b,0)/avgs.wind.length;
-    const meanUv = avgs.uv.filter(v=>v!=null).reduce((a,b)=>a+b,0)/avgs.uv.filter(v=>v!=null).length;
-    const rainyDays = avgs.rain.filter(v=>v>=1).length;
+    const hottest = Math.max(...datasets.flatMap(d => d.daily.temperature_2m_max).filter(v=>v!=null));
+    const rainyDays = Math.round(avgs.wet.reduce((a,b)=>a+b,0));
 
     hideLoading();
     document.getElementById('travel-results').style.display = 'block';
@@ -988,7 +961,7 @@ async function doTravel() {
     document.getElementById('tv-avg-lo').innerHTML = Math.round(meanLo) + '<span class="card-unit">°C</span>';
     document.getElementById('tv-avg-lo-sub').textContent = meanLo < 5 ? 'Cold nights — warm layers essential' : meanLo < 12 ? 'Cool nights — bring a jacket' : meanLo < 20 ? 'Comfortable evenings' : 'Warm nights — light clothing fine';
     document.getElementById('tv-rain').innerHTML = meanRain.toFixed(1) + '<span class="card-unit">mm</span>';
-    document.getElementById('tv-uv').textContent = meanUv ? Math.round(meanUv) : '--';
+    document.getElementById('tv-hottest').innerHTML = Math.round(hottest) + '<span class="card-unit">°C</span>';
     document.getElementById('tv-wind').innerHTML = Math.round(meanWind) + '<span class="card-unit">km/h</span>';
     document.getElementById('tv-rainydays').textContent = rainyDays + ' of ' + nDays;
 
@@ -1005,20 +978,13 @@ async function doTravel() {
     }).join('');
 
     // What to pack
-    const packItems = getPackingList(meanHi, meanLo, meanRain, meanUv||0, state, month);
+    const packItems = getPackingList(meanHi, meanLo, meanRain, state, month);
     document.getElementById('tv-pack').innerHTML = packItems.map(p =>
       `<div class="pack-item"><div class="pack-icon">${p.icon}</div><div class="pack-text"><strong>${p.title}</strong>${p.desc}</div></div>`
     ).join('');
 
     // Hazard profile
-    const hazards = getHazardProfile(lat, lon, state);
-    document.getElementById('tv-hazard-rows').innerHTML = hazards.map(h => `
-      <div class="hazard-row">
-        <div class="hazard-icon">${h.icon}</div>
-        <div class="hazard-name">${h.name}</div>
-        <div class="hazard-bar-wrap"><div class="hazard-bar ${levelToClass(h.level)}" style="width:${levelToWidth(h.level)}%"></div></div>
-        <div>${pill(levelToPill(h.level), h.level)}</div>
-      </div>`).join('');
+    document.getElementById('tv-hazard-rows').innerHTML = hazardRowsHtml(getHazardProfile(lat, lon, state));
 
     // Emergency links
     const links = getStateLinks(state);
@@ -1047,7 +1013,7 @@ function printTrip() {
   const avgLo = document.getElementById('tv-avg-lo').textContent;
   const avgLoSub = document.getElementById('tv-avg-lo-sub').textContent;
   const rain = document.getElementById('tv-rain').textContent;
-  const uv = document.getElementById('tv-uv').textContent;
+  const hottest = document.getElementById('tv-hottest').textContent;
   const wind = document.getElementById('tv-wind').textContent;
   const rainyDays = document.getElementById('tv-rainydays').textContent;
 
@@ -1160,8 +1126,8 @@ function printTrip() {
     </div>
     <div class="stats-grid">
       <div class="stat-card"><div class="stat-label">Rain per day</div><div class="stat-val">${rain}</div></div>
-      <div class="stat-card"><div class="stat-label">UV Index</div><div class="stat-val">${uv}</div></div>
-      <div class="stat-card"><div class="stat-label">Avg wind</div><div class="stat-val">${wind}</div></div>
+      <div class="stat-card"><div class="stat-label">Hottest day</div><div class="stat-val">${hottest}</div></div>
+      <div class="stat-card"><div class="stat-label">Top wind, usual day</div><div class="stat-val">${wind}</div></div>
       <div class="stat-card"><div class="stat-label">Rainy days</div><div class="stat-val">${rainyDays}</div></div>
     </div>
   </div>
@@ -1174,7 +1140,7 @@ function printTrip() {
     <div class="pack-grid">${packHtml}</div>
   </div>
   <div class="section">
-    <div class="section-title">Hazard risk profile</div>
+    <div class="section-title">What to plan for</div>
     <div class="hazard-list">${hazardHtml}</div>
   </div>
   <div class="section">
@@ -1185,7 +1151,7 @@ function printTrip() {
   <div class="footer">
     <div class="footer-l"><strong>Survival Storehouse Australia</strong> &middot; Australian owned since 2009 &middot; Erina, NSW Central Coast<br>
     survivalstorehouse.com &middot; sales@survivalstorehouse.com &middot; +61 403 517 622</div>
-    <div class="footer-r">Historical data: Open-Meteo (3-year averages)<br>wiki.survivalstorehouse.com &middot; In an emergency call 000</div>
+    <div class="footer-r">Historical data: Open-Meteo (10-year averages)<br>wiki.survivalstorehouse.com &middot; In an emergency call 000</div>
   </div>
   <script>window.onload=function(){window.print();}<\/script>
   </body></html>`;

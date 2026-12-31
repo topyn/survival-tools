@@ -240,7 +240,7 @@ input,select,textarea{font-family:inherit}
 
   <!-- STEP 1: HOUSEHOLD -->
   <div class="step active" id="step-1">
-    <div class="step-eyebrow">Step 1 of 6</div>
+    <div class="step-eyebrow">Step 1 of 5</div>
     <h1 class="step-title">Your Household</h1>
     <p class="step-desc">This information personalises your plan. It is stored only in your browser and never sent anywhere. No names, addresses or personal details are required.</p>
 
@@ -296,7 +296,7 @@ input,select,textarea{font-family:inherit}
 
   <!-- STEP 2: HAZARDS -->
   <div class="step" id="step-2">
-    <div class="step-eyebrow">Step 2 of 6</div>
+    <div class="step-eyebrow">Step 2 of 5</div>
     <h1 class="step-title">Your Risks</h1>
     <p class="step-desc">Select the two hazards most relevant to your location. Your plan will include specific action sequences for each, based on Australian Royal Commission research.</p>
     <div class="info-box"><strong>Tip:</strong> Not sure? Check your My Area risk profile at tools.survivalstorehouse.com/my-area.html</div>
@@ -328,15 +328,17 @@ input,select,textarea{font-family:inherit}
       </div>
     </div>
 
+    <div id="hazard-error" role="alert" style="display:none;color:var(--ot);font-size:14px;margin-bottom:12px">Choose at least one hazard so your plan can include what to do.</div>
+
     <div class="btn-row">
       <button class="btn-back" onclick="goStep(1)">← Back</button>
-      <button class="btn-next" onclick="goStep(3)">Next → Special Needs</button>
+      <button class="btn-next" onclick="hazardNext()">Next → Special Needs</button>
     </div>
   </div>
 
   <!-- STEP 3: SPECIAL NEEDS -->
   <div class="step" id="step-3">
-    <div class="step-eyebrow">Step 3 of 6</div>
+    <div class="step-eyebrow">Step 3 of 5</div>
     <h1 class="step-title">Special Needs</h1>
     <p class="step-desc">Tick anything that applies to anyone in your household. These items appear as specific reminders in your plan.</p>
 
@@ -345,7 +347,7 @@ input,select,textarea{font-family:inherit}
         <input type="checkbox" id="need-insulin" onchange="updateTile(this)">
         <div class="check-tile-body">
           <div class="check-tile-name">Refrigerated medication (e.g. insulin)</div>
-          <div class="check-tile-hint">Adds cooler bag + ice protocol to your plan. Insulin is stable below 25°C for 28 days — the risk is a summer outage.</div>
+          <div class="check-tile-hint">Adds cooler bag steps to your plan. Most insulin in use keeps for about 28 days below 25°C (check the leaflet). The risks are a hot house and insulin freezing against ice.</div>
         </div>
       </label>
       <label class="check-tile">
@@ -379,15 +381,15 @@ input,select,textarea{font-family:inherit}
       <label class="check-tile">
         <input type="checkbox" id="need-s8" onchange="updateTile(this)">
         <div class="check-tile-body">
-          <div class="check-tile-name">Controlled medication (S8 — opioids, benzodiazepines)</div>
-          <div class="check-tile-hint">Emergency supply provisions largely don't apply to S8 medications. Plan adds a specific buffer reminder.</div>
+          <div class="check-tile-name">Controlled medication (Schedule 8 — such as strong opioids or alprazolam)</div>
+          <div class="check-tile-hint">Emergency supply without a script generally doesn't cover Schedule 8 medication. Your plan adds a reminder to sort this out with your prescriber.</div>
         </div>
       </label>
     </div>
 
     <div class="btn-row">
       <button class="btn-back" onclick="goStep(2)">← Back</button>
-      <button class="btn-next" onclick="goStep(4)">Next → Contacts</button>
+      <button class="btn-next" onclick="goStep(4)">Next → Rally Points</button>
     </div>
   </div>
 
@@ -436,11 +438,11 @@ input,select,textarea{font-family:inherit}
     </div>
   </div>
 
-  <!-- STEP 6: REVIEW -->
+  <!-- STEP 5: REVIEW -->
   <div class="step" id="step-5">
     <div class="step-eyebrow">Step 5 of 5</div>
     <h1 class="step-title">Ready to Generate</h1>
-    <p class="step-desc">Your personalised emergency plan is ready. It includes hazard-specific action sequences, your contacts, rally points, go-bag checklist, and official numbers. Print it and put it on the fridge.</p>
+    <p class="step-desc">Your personalised emergency plan is ready. It includes hazard-specific action sequences, space for your contacts, rally points, go-bag checklist, and official numbers. Print it and put it on the fridge.</p>
 
     <div class="info-box">
       <strong>After printing:</strong> Give a copy to every adult in the household. Put one copy on the fridge and one in the emergency kit. Review the plan every 12 months or after any major emergency.
@@ -553,8 +555,15 @@ function goStep(n) {
     s.classList.toggle('active', sn === n);
   });
   document.getElementById('nav-step').textContent = `Step ${n} of 5`;
-  if (n === 6) buildReviewSummary();
+  if (n === 5) buildReviewSummary();
   window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// A plan with no hazard has no action steps in it, so ask for at least one.
+function hazardNext() {
+  const missing = !S.hazard1 && !S.hazard2;
+  document.getElementById('hazard-error').style.display = missing ? 'block' : 'none';
+  if (!missing) goStep(3);
 }
 
 function collectCurrentStep() {
@@ -616,27 +625,27 @@ const HAZARD_DATA = {
   'Cyclone': {
     icon:'🌀', color:'#1A558B',
     actions:[
-      {n:'1',t:'<strong>Know your cyclone zone</strong> (check council website before season). Zone B or above = mandatory evacuation for Category 3 and above.'},
-      {n:'2',t:'<strong>Leave when directed — do not wait.</strong> Category 3+ in warm Coral Sea water rarely weakens before landfall. "It will weaken" is documented dangerous reasoning.'},
-      {n:'3',t:'<strong>Low-set pre-1980 timber homes</strong> are not rated for Category 3+. The zone designation is an engineering assessment of your structure, not just the storm.'},
-      {n:'4',t:'<strong>If sheltering in place:</strong> interior room on a load-bearing wall, NOT a garage (roller door failure is documented) and NOT a bathroom with no escape window.'},
-      {n:'5',t:'<strong>Go to the designated Category 5 evacuation centre</strong> — not a friend\'s house in the outer bands. The centre is engineered for the event.'},
+      {n:'1',t:'<strong>Know your storm tide evacuation zone.</strong> Check your council website before the season. During a cyclone, authorities will say which zones must leave.'},
+      {n:'2',t:'<strong>Leave when directed — do not wait.</strong> Do not count on the cyclone weakening or changing course.'},
+      {n:'3',t:'<strong>Homes built before the early 1980s</strong> may not meet modern cyclone building standards. If yours is older, plan to shelter somewhere stronger, even if you are outside an evacuation zone.'},
+      {n:'4',t:'<strong>If sheltering at home:</strong> use the strongest part of the house, such as a small internal room, hallway or bathroom away from windows. Do NOT use the garage: roller doors can fail. Stay inside until authorities say it is safe, even if the wind drops. It may be the eye.'},
+      {n:'5',t:'<strong>Arrange where you will go now.</strong> Best choice: friends or family in a strong home outside the danger area. A public cyclone shelter is the last resort: space is limited and it may only open late.'},
     ]
   },
   'Heatwave': {
     icon:'🌡️', color:'#8B5A1A',
     actions:[
       {n:'1',t:'<strong>Heatwaves kill more Australians than any other natural disaster.</strong> Most deaths occur on the 2nd and 3rd consecutive hot night — the house never cools down.'},
-      {n:'2',t:'<strong>Identify the coolest room now</strong> (lowest floor, north-facing). Know the nearest air-conditioned public space (library, shopping centre).'},
+      {n:'2',t:'<strong>Identify the coolest room now</strong> (usually the lowest floor, on the south side). Know the nearest air-conditioned public space (library, shopping centre).'},
       {n:'3',t:'<strong>Beta-blockers, diuretics, antipsychotics and some antidepressants</strong> impair heat regulation. Anyone on these medications is at elevated risk.'},
-      {n:'4',t:'<strong>Signs of heatstroke</strong> (not just heat exhaustion): hot DRY skin, confusion, loss of consciousness. Call 000 immediately — this is a medical emergency.'},
+      {n:'4',t:'<strong>Signs of heatstroke</strong> (not just heat exhaustion): confusion, slurred speech, collapse and very hot skin. The skin is often dry but can still be sweaty. Call 000 immediately — this is a medical emergency.'},
       {n:'5',t:'<strong>Check on elderly neighbours daily</strong> during extreme heat. Never leave children or pets in vehicles.'},
     ]
   },
   'Grid Failure': {
     icon:'⚡', color:'#5A5A1A',
     actions:[
-      {n:'1',t:'<strong>Identify refrigerated medications immediately</strong> and move to a cooler bag with ice. The fridge stays cold for ~2 hours when sealed. Act before that window closes.'},
+      {n:'1',t:'<strong>Identify refrigerated medications immediately</strong> and keep the fridge shut. It stays cold for about 4 hours. Before then, move them to a cooler bag with cool packs. <strong>Never let insulin touch ice or freeze:</strong> leave it in its box and wrap it in a towel. Do not use insulin that has been frozen.'},
       {n:'2',t:'<strong>Phone towers have 2–8 hour backup batteries.</strong> Make all critical calls in the first 30 minutes while signal holds.'},
       {n:'3',t:'<strong>EFTPOS and ATMs fail with extended outages.</strong> Cash is the only payment method that doesn\'t require network connectivity. Have $100+ at home.'},
       {n:'4',t:'<strong>Hospital generators are not guaranteed.</strong> Flinders Medical Centre\'s generator failed after 1hr 45min during the 2016 SA blackout. Have the hospital direct number on paper.'},
@@ -663,7 +672,7 @@ function getChecklist() {
 
   // PACK NOW — permanent kit items
   const packNow = [
-    `Water — ${water} litres (4L/person/day for ${days} days)`,
+    `Water — ${water} litres (4L/person/day for ${days} days). Store this at home and carry what you can: ${water} litres weighs ${water} kg`,
     `Non-perishable food — ${days}-day supply for ${total} people`,
     'First aid kit — current and fully stocked',
     'Battery radio — hand-crank or with spare batteries',
@@ -708,7 +717,7 @@ function getChecklist() {
     packNow.push('Spare batteries for any powered medical device');
   }
   if (S.needs.s8) {
-    addBefore.push('Controlled medication — 2-week buffer supply');
+    addBefore.push('Controlled medication — as agreed with your prescriber');
     addBefore.push('Prescriber after-hours contact number on paper');
   }
 
@@ -719,6 +728,7 @@ function getChecklist() {
 function generatePlan() {
   collectCurrentStep();
   save();
+  if (!S.hazard1 && !S.hazard2) { goStep(2); hazardNext(); return; }
 
   const h1 = HAZARD_DATA[S.hazard1];
   const h2 = HAZARD_DATA[S.hazard2];
@@ -742,12 +752,12 @@ function generatePlan() {
 
 
   const needsList = [];
-  if (S.needs.insulin) needsList.push({icon:'💊',t:'Refrigerated medication: move to cooler bag with ice immediately when power fails. 2-hour fridge window.'});
+  if (S.needs.insulin) needsList.push({icon:'💊',t:'Refrigerated medication: keep the fridge shut (cold for about 4 hours), then move it to a cooler bag with cool packs. Leave it in its box and wrap it in a towel so it never touches ice. Do not use insulin that has been frozen. Not sure? Ask your pharmacist.'});
   if (S.needs.device) needsList.push({icon:'🔌',t:'Powered medical device: contact supplier for emergency protocol. Home oxygen suppliers have emergency cylinders.'});
   if (S.needs.mobility) needsList.push({icon:'♿',t:'Mobility assistance required for evacuation. Identify helpers and accessible vehicles in advance.'});
   if (S.needs.elderly) needsList.push({icon:'👴',t:'Elderly member at elevated risk during heatwave + outage combination. Prioritise cooling and medication stability.'});
   if (S.needs.infant) needsList.push({icon:'👶',t:'Infant/young child: confirm school/childcare reunification procedure. Keep formula and nappies in emergency kit.'});
-  if (S.needs.s8) needsList.push({icon:'🔒',t:'Controlled medication: emergency supply provisions (3-day rule) do NOT apply to S8. Maintain 2-week buffer.'});
+  if (S.needs.s8) needsList.push({icon:'🔒',t:'Controlled medication: a pharmacist generally cannot give an emergency supply of Schedule 8 medication without a script. Ask your prescriber now how to avoid running out.'});
 
   document.getElementById('plan-doc').innerHTML = `
     <div class="doc-header">
@@ -801,10 +811,10 @@ function generatePlan() {
         <div class="doc-section-title">If Separated — Communication Protocol</div>
         <div class="comms-box">
           <div class="comms-title">When you cannot reach each other directly:</div>
-          <div class="comms-step"><span class="comms-num">1</span><span>Each person calls the <strong style="color:#52b788">out-of-area coordinator</strong> (write their name and number in the contacts table above) to report their location and status.</span></div>
+          <div class="comms-step"><span class="comms-num">1</span><span>Each person calls the <strong style="color:#52b788">out-of-area coordinator</strong> (write their name and number in the contacts table below) to report their location and status.</span></div>
           <div class="comms-step"><span class="comms-num">2</span><span>The coordinator relays information between household members. Everyone calls <em>them</em> — they call <em>each other</em>.</span></div>
           <div class="comms-step"><span class="comms-num">3</span><span>If phone networks are down: go to the local meeting point (${S.rp1.name||'[local meeting point]'}) and wait. Leave a note on the door with your destination.</span></div>
-          <div class="comms-step"><span class="comms-num">4</span><span>Register on the <strong style="color:#52b788">National Registration and Inquiry System</strong> at register.redcross.org.au or 1800 REDCROSS so family can find you.</span></div>
+          <div class="comms-step"><span class="comms-num">4</span><span>If you have been evacuated, register with Red Cross <strong style="color:#52b788">Register.Find.Reunite</strong> so family can find you. It opens only during some emergencies: register.redcross.org.au, or ask at the evacuation centre.</span></div>
         </div>
       </div>
 
@@ -836,7 +846,7 @@ function generatePlan() {
           <div class="number-card"><div class="number-name">HealthDirect</div><div class="number-val">1800 022 222</div></div>
           <div class="number-card"><div class="number-name">Poisons Info</div><div class="number-val">13 11 26</div></div>
           <div class="number-card"><div class="number-name">PBS Inquiry</div><div class="number-val">132 290</div></div>
-          <div class="number-card"><div class="number-name">Red Cross Register</div><div class="number-val">1800 733 276</div></div>
+          <div class="number-card"><div class="number-name">Red Cross</div><div class="number-val">1800 733 276</div></div>
         </div>
       </div>
 
@@ -1031,7 +1041,7 @@ function generatePlan() {
 function backToWizard() {
   document.getElementById('wizard-view').style.display = 'block';
   document.getElementById('plan-view').style.display = 'none';
-  goStep(S.step||6);
+  goStep(S.step||5);
 }
 
 // ── INIT ──────────────────────────────────────────────────────────────

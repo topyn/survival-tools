@@ -142,7 +142,7 @@ main{max-width:800px;margin:0 auto;padding:48px 24px 100px}
     <div class="card" onclick="startScenario('blackout')">
       <span class="card-icon">&#9889;</span>
       <div class="card-name">Grid Failure</div>
-      <div class="card-desc">3:20pm. Major outage, no ETA. Your mother-in-law takes a daily injection that lives in the fridge. The fridge is now off.</div>
+      <div class="card-desc">3:48pm. Major outage, no ETA. Your mother-in-law takes a daily injection that lives in the fridge. The fridge is now off.</div>
       <span class="card-tag high" id="tag-blackout">Increasingly Common &#xb7; Branching story</span>
     </div>
   </div>
@@ -203,7 +203,6 @@ const SCENARIOS = {
 bushfire:{
   label:"BUSHFIRE // CENTRAL COAST NSW",
   maxDecisions:6,
-  maxScore:128,
   scenes:{
 
 // ── HOOK ──────────────────────────────────────────────────────────────────
@@ -801,7 +800,6 @@ The safest decision was made in September, not in the yard at 2:16am.`,
 cyclone:{
   label:"CYCLONE // CAIRNS QLD",
   maxDecisions:6,
-  maxScore:128,
   scenes:{
 
 s0:{loc:"CAIRNS QLD — WEDNESDAY EVENING",atmo:"calm",logTime:"",logSit:"",prompt:null,noLog:true,
@@ -811,7 +809,7 @@ You know this because the previous owner mentioned it when you bought the place.
 
 There is a Category 3 system in the Coral Sea. It has been there for three days. The BOM track has shifted west twice in the last 24 hours.
 
-Your Cyclone Zone is printed on a laminated card stuck to the inside of your pantry door. You have never looked at it closely.
+Your storm tide evacuation zone is printed on a laminated card stuck to the inside of your pantry door. You have never looked at it closely.
 
 At 6:40pm your neighbour Ray knocks on your door.`,
   choices:[{text:"Begin",next:"s1",score:0,logQ:"good",logEffect:"",noLog:true}]},
@@ -823,13 +821,13 @@ s1:{loc:"YOUR FRONT DOOR — WEDNESDAY 6:40PM",atmo:"tense",
 
 You have not.
 
-Ray: it intensified. Cat 4 now. And it shifted — the track puts it making landfall north of Cairns. We are in Zone B. That means mandatory evacuation.
+Ray: it intensified. Cat 4 now. And it shifted — the track puts it making landfall north of Cairns. They have told our evacuation zone to leave.
 
 You say: we have always ridden them out.
 
-Ray: this is not the same thing. The last two went south and weakened. This one is intensifying in warm water and it is coming right at us. The BOM said don't wait for Category 5 to make your decision.
+Ray: this is not the same thing. The last two went south and weakened. This one is intensifying in warm water and it is coming right at us.
 
-He shows you his phone. Predicted landfall: 14 hours. Wind speeds at the eye wall: 200-220km/h. Storm surge: up to 2 metres above tide level in Zone B.
+He shows you his phone. Predicted landfall: 14 hours. Wind speeds at the eye wall: 200-220km/h. Storm surge: up to 2 metres above tide level in our zone.
 
 Ray: we are leaving in ten minutes. You should come.
 
@@ -837,24 +835,26 @@ Research from post-Yasi studies found that informal social networks — a neighb
 
 Ray is that trigger.`,
   choices:[
-    {text:"Check the zone card in the pantry — then decide based on what it says",next:"s2a",score:16,logQ:"good",logEffect:"The card confirmed Zone B. Mandatory evacuation. The decision was already made."},
+    {text:"Check the zone card in the pantry — then decide based on what it says",next:"s2a",score:16,logQ:"good",logEffect:"The card confirmed you are in the zone told to leave. The decision was already made."},
     {text:"I know this house — it has survived before. We will shelter in place.",next:"s2b",score:-4,logQ:"bad",logEffect:"'It has survived before' is the strongest documented predictor of dangerous non-compliance in cyclone research."},
     {text:"Leave with Ray right now — no need to check anything",next:"s2c",score:14,logQ:"good",logEffect:"You left immediately with Ray. No time lost. The road south was clear at this point."}
   ]},
 
 s2a:{loc:"YOUR PANTRY — 6:43PM",atmo:"tense",
-  logTime:"6:43pm",logSit:"You checked the zone card. Zone B. Mandatory evacuation for Category 3 and above.",
-  prompt:"Zone B. Mandatory. This is a Category 4.",
+  logTime:"6:43pm",logSit:"You checked the zone card. Yours is one of the zones told to leave.",
+  prompt:"Your zone has been told to go. This is a Category 4.",
   text:`You open the pantry and find the laminated card.
 
-EVACUATION ZONE B
-Mandatory evacuation for Category 3 cyclone and above.
-Your property is at risk from storm surge, damaging winds and flooding.
-Leave immediately when directed by emergency services.
+STORM TIDE EVACUATION ZONE
+Your property is at risk from storm surge.
+Leave when directed by emergency services.
+Plan now where you will go.
 
-This is a Category 4.
+It is the same zone Ray named.
 
-The zone is not allocated based on how strong the cyclone is. It is allocated based on the structural adequacy of the building and its exposure to storm surge. Your 1974 low-set timber home was assessed by the Cairns Regional Council and assigned Zone B because it cannot reliably withstand Category 3+ conditions.
+The zone is about water, not wind. It shows how far a storm surge could reach. The authorities look at each cyclone and say which zones have to leave. Tonight yours is one of them.
+
+Wind is a second problem, and the card does not cover it. Your house was built in 1974.
 
 The James Cook University Cyclone Testing Station has found that many Queensland homes built before 1980 have significant structural vulnerabilities in high winds — roof cladding, connection details and wall frames that were not engineered for the loads a Category 3 or 4 produces.
 
@@ -869,11 +869,11 @@ s2b:{loc:"YOUR LIVING ROOM — 6:45PM",atmo:"critical",
   prompt:"Ray is gone. The wind is picking up.",
   text:`Ray nods. He doesn't argue further. He walks back to his car.
 
-Research from Queensland cyclone studies consistently found that the single strongest predictor of non-compliance with mandatory evacuation orders is a history of successful shelter-in-place during previous cyclones. People who stayed through a Category 2 and survived believe the same reasoning applies to a Category 4.
+Research from Queensland cyclone studies consistently found that the single strongest predictor of non-compliance with evacuation orders is a history of successful shelter-in-place during previous cyclones. People who stayed through a Category 2 and survived believe the same reasoning applies to a Category 4.
 
 It does not.
 
-Category 3 and above represents a qualitative shift in building loading. The Queensland Floods Commission 2012 found that zone compliance was a critical failure point — a significant proportion of residents in mandatory zones chose not to leave, and many cited past experience as the reason.
+A Category 4 puts far greater loads on a building than a Category 2. And a strong house does not help if the storm surge reaches it.
 
 Your house has survived two storms. Both were Category 2 or below. Both tracked south.
 
@@ -898,10 +898,10 @@ You pull out behind Ray's car and head south on the Bruce Highway.
 
 It is 6:48pm. The highway is busy but moving. Other people have made the same decision at the same time.
 
-On the radio: the Category 4 system has sustained winds of 200km/h at the eye wall. Predicted landfall 4am-6am. Storm surge warning for Zone A and B coastal areas.`,
+On the radio: the Category 4 system has sustained winds of 200km/h at the eye wall. Predicted landfall 4am-6am. Storm surge warning for low-lying coastal areas.`,
   choices:[
-    {text:"Follow Ray to the evacuation centre in Innisfail — it is a designated Category 5 shelter",next:"s3_plan",score:18,logQ:"good",logEffect:"You arrived at the evacuation centre at 8:30pm. There was space, food, and power."},
-    {text:"Drive to Townsville — it is further but feels safer",next:"s3_townsville",score:10,logQ:"ok",logEffect:"Townsville was fine. The extra distance meant you drove for 4 hours instead of 2. The cyclone stayed on track."}
+    {text:"Follow Ray to the public cyclone shelter in Innisfail",next:"s3_plan",score:14,logQ:"good",logEffect:"A public shelter is a last resort, but it is a safe one. The road was clear."},
+    {text:"Drive to Townsville — further, but right outside the warning area",next:"s3_townsville",score:18,logQ:"good",logEffect:"Four hours on open roads. You got right out of the warning area."}
   ]},
 
 s2_wait:{loc:"YOUR LIVING ROOM — 9:10PM",atmo:"critical",
@@ -909,7 +909,7 @@ s2_wait:{loc:"YOUR LIVING ROOM — 9:10PM",atmo:"critical",
   prompt:"It is now 9:10pm. The BOM has issued an Emergency Warning.",
   text:`The 9pm update loads.
 
-Category 4. Sustained winds 200km/h. Track has shifted 20km west — more directly at Cairns. Storm surge: 2-3 metres above tide in Zone B areas. Landfall window: 3am-5am.
+Category 4. Sustained winds 200km/h. Track has shifted 20km west — more directly at Cairns. Storm surge: 2-3 metres above tide in your zone. Landfall window: 3am-5am.
 
 Emergency Warning: dangerous conditions will arrive in northern suburbs within 8-10 hours. Leave NOW if in an evacuation zone. Do not leave after conditions deteriorate.
 
@@ -936,8 +936,8 @@ This one did not shift.
 
 You are driving south.`,
   choices:[
-    {text:"Innisfail evacuation centre — designated Category 5 shelter, 90 minutes south",next:"s4_centre",score:16,logQ:"good",logEffect:"Arrived at 9:15pm. Power, food, and shelter for the night. The cyclone made landfall at 4:40am."},
-    {text:"Mate's house in Cardwell — further south but more comfortable",next:"s4_cardwell",score:10,logQ:"ok",logEffect:"Cardwell was in the outer track zone. The mate's house had significant roof damage. You sheltered in their interior bathroom for 6 hours."}
+    {text:"Innisfail public cyclone shelter — 90 minutes south",next:"s4_centre",score:16,logQ:"good",logEffect:"Arrived at 9:15pm. Power, food, and shelter for the night. The cyclone made landfall at 4:40am."},
+    {text:"Mate's older house in Cardwell — further south, but still inside the warning area",next:"s4_cardwell",score:10,logQ:"ok",logEffect:"Cardwell was in the outer track zone. The mate's house had significant roof damage. You sheltered in their interior bathroom for 6 hours."}
   ]},
 
 s3_townsville:{loc:"BRUCE HIGHWAY — 8:30PM",atmo:"calm",
@@ -947,11 +947,11 @@ s3_townsville:{loc:"BRUCE HIGHWAY — 8:30PM",atmo:"calm",
 
 By midnight you are checked into a motel. The cyclone news is on the TV in the room. It made landfall at 4:40am north of Cairns. Category 4 at landfall — it did not weaken.
 
-Your suburb lost power. Significant tree and structural damage in Zone B areas. Your house: roof damage to one side but structurally intact.
+Your suburb lost power. Significant tree and structural damage across your suburb. Your house: roof damage to one side but structurally intact.
 
 You are in Townsville drinking vending machine coffee watching the coverage.`,
   choices:[
-    {text:"Wait for the all-clear before returning",next:"out_prepared_b",score:10,logQ:"good",logEffect:"You drove four hours and slept in a motel. Not comfortable. Completely safe."}
+    {text:"Wait for the all-clear before returning",next:"out_hidden",score:10,logQ:"perfect",logEffect:"You drove four hours and slept in a motel, outside the warning area the whole time."}
   ]},
 
 s3_shelter:{loc:"YOUR INTERIOR BATHROOM — AFTER MIDNIGHT",atmo:"tense",
@@ -999,11 +999,11 @@ At 11:20pm you reach Innisfail. You are through.
 
 The highway behind you closes to traffic at midnight.`,
   choices:[
-    {text:"Innisfail evacuation centre for the rest of the night",next:"out_survivable_road",score:8,logQ:"ok",logEffect:"You made it — two hours of genuinely dangerous driving. Leaving at the first advisory would have been three hours of clear highway."}
+    {text:"Innisfail public cyclone shelter for the rest of the night",next:"out_survivable_road",score:8,logQ:"ok",logEffect:"You made it — two hours of genuinely dangerous driving. Leaving at the first advisory would have been three hours of clear highway."}
   ]},
 
-s4_centre:{loc:"INNISFAIL EVACUATION CENTRE — 9:15PM",atmo:"calm",
-  logTime:"9:15pm",logSit:"You arrived at the designated Category 5 evacuation shelter with space, power and food.",
+s4_centre:{loc:"INNISFAIL CYCLONE SHELTER — 9:15PM",atmo:"calm",
+  logTime:"9:15pm",logSit:"You arrived at the public cyclone shelter. There was still space.",
   prompt:null,
   text:`The centre has power, food, and floor space.
 
@@ -1015,7 +1015,7 @@ At 8am you get news about your suburb. Power is out, significant tree damage, th
 
 You drive back at noon when the roads are cleared.`,
   choices:[
-    {text:"Drive back when the all-clear is given",next:"out_prepared_a",score:14,logQ:"perfect",logEffect:"9:15pm arrival. Clean. Right decision at every stage."}
+    {text:"Drive back when the all-clear is given",next:"out_prepared_a",score:14,logQ:"good",logEffect:"9:15pm arrival. You left early enough to get a place."}
   ]},
 
 s4_cardwell:{loc:"FRIENDS HOUSE — CARDWELL — 10PM",atmo:"tense",
@@ -1029,49 +1029,47 @@ Six hours. Three adults and two children in a single bathroom.
 
 At 9am you emerge. The extension is gone. The main structure held.`,
   choices:[
-    {text:"Wait for the all-clear and assess",next:"out_prepared_b",score:10,logQ:"ok",logEffect:"You were safe — in the wrong shelter in the wrong location. The evacuation centre would have been the right call."}
+    {text:"Wait for the all-clear and assess",next:"out_prepared_b",score:10,logQ:"ok",logEffect:"You were safe, but the house was old and still inside the warning area. Friends are a good plan when their home is strong and outside the danger area."}
   ]},
 
 out_hidden:{outcome:"perfect",hiddenPath:true,
-  hiddenText:"There is no hidden path in this scenario — because the research is unambiguous. Leave early, leave in your zone, go to a designated shelter. Every stage of this scenario is documented in Queensland cyclone preparedness research. The 'optimal' play is simply doing what the zone card says, immediately, when a neighbour tells you the situation has changed.",
-  finalText:`You left early. You went to a Category 5 evacuation shelter. You arrived before the crowds.
+  hiddenText:"You left the moment Ray told you things had changed, and you kept driving until you were outside the warning area. Queensland councils give the same advice: go to family, friends or other accommodation somewhere safe, and leave the public shelters for people with no other choice.",
+  finalText:`You left early. You drove on clear roads. When the cyclone crossed the coast you were hours away from it, in a motel.
 
-This is what good preparation looks like in a cyclone — not cleverness, not prior knowledge, not a hidden insight. Just acting on the zone card when a neighbour knocks on the door.
+This is what good preparation looks like in a cyclone. Not cleverness. Just acting when a neighbour knocks on the door, and going far enough.
 
-The Queensland Floods Commission 2012 found that informal social networks were often more effective triggers for evacuation than official warning channels. Ray was that trigger. You listened.
-
-The research is consistent: leave early, leave your zone, go to a designated shelter. Every element of that sentence matters.`,
+You also left a place in the public shelter for someone who had nowhere else to go.`,
   lessons:[
-    "Know your cyclone zone before cyclone season — the zone is on the Cairns Regional Council website and is printed on the evacuation cards distributed to all households",
-    "The zone designation reflects the structural adequacy of your building, not just storm track — a 1974 low-set timber house is in Zone B because it cannot reliably withstand Category 3+ loads",
-    "Leave when your neighbour tells you the situation has changed — Queensland research found informal networks consistently outperform official warnings as evacuation triggers",
-    "Category 3+ cyclones in the Coral Sea rarely weaken at landfall — warm water sustains and intensifies them; 'it will weaken' is documented dangerous wishful thinking"
+    "Know your storm tide evacuation zone before cyclone season — look it up on your council's website",
+    "The zone is about storm surge, not wind. An older house can be at risk from wind even outside a zone",
+    "Decide before the season where you will go: friends, family or other accommodation in a strong building outside the danger area",
+    "Do not count on a cyclone weakening or turning away. Act on the current warning"
   ]},
 
 out_prepared_a:{outcome:"prepared",
-  finalText:`Left early. Arrived at a designated Category 5 shelter at 9:15pm. Cyclone made landfall at 4:40am. You were inside engineered structure, with power and food, when it happened.
+  finalText:`Left early. Arrived at a public cyclone shelter at 9:15pm. Cyclone made landfall at 4:40am. You were inside engineered structure, with power and food, when it happened.
 
 Your house had minor roof damage on the windward side. Insured. Fixable.
 
-The Queensland Floods Commission 2012 found that mandatory evacuation zones reflect a careful engineering assessment of structural vulnerability. Zone B exists because Zone B houses cannot reliably withstand Category 3+ conditions. Yours is a Zone B house. You left Zone B.`,
+Your zone was told to leave, and you left. The shelter kept you safe. It is still a last resort: space is limited, and on another night it might have been full.`,
   lessons:[
-    "Designated evacuation centres are built to Category 5 standards — they are the correct destination, not a last resort",
+    "Public cyclone shelters are a last resort. Arrange to stay with friends or family in a strong home outside the danger area first",
     "Leaving early — before the highways fill — means driving in clear conditions, not in outer-band rain and debris",
-    "Zone compliance is the single most important individual decision in cyclone preparedness — the zone exists for a precise engineering reason",
+    "When your evacuation zone is told to leave, go. Storm surge can reach a house the wind has not damaged",
     "Informal triggers (Ray) are valuable — but the underlying information (zone + track + intensity) was available to you all along"
   ]},
 
 out_prepared_b:{outcome:"prepared",
   finalText:`You made it out — though not as cleanly as you could have.
 
-Whether it was the late highway drive, or sheltering in a friend's house in the outer bands, or four hours to Townsville — you were safe when the cyclone hit.
+Staying with friends was a good idea. The house was the problem: it was older, and it was still inside the warning area. When the extension went, you had nowhere else to go.
 
-But the research is clear about what left-early-to-an-official-shelter looks like compared to what you experienced. The difference is not just comfort. It is road conditions, shelter adequacy, and the margin between a building that holds and one that does not.`,
+An hour or two further south, or a stronger house, and you would have slept through it.`,
   lessons:[
     "Leave earlier — at the first advisory or the first trustworthy informal signal, not after waiting for confirmation you already have",
-    "Designated Category 5 evacuation shelters are engineered for the event — a mate's house in the outer bands is not",
+    "Staying with friends or family is the best plan when their home is strong and outside the danger area. Check both before the season",
     "The zone card in the pantry is not a last resort document — it is the first thing to check when a storm is in the Coral Sea",
-    "Queensland Floods Commission 2012: compliance with mandatory evacuation zones is the single most important community-level factor in cyclone fatality reduction"
+    "Have a second place in mind, in case the cyclone changes course"
   ]},
 
 out_survivable_shelter:{outcome:"survivable",
@@ -1086,9 +1084,9 @@ The James Cook University Cyclone Testing Station has documented the failure seq
 You were in the right place. You were also in a building that should have been evacuated.`,
   lessons:[
     "If you cannot leave, the interior bathroom on a load-bearing wall is consistently the best shelter location in a domestic dwelling — confirmed by JCU Cyclone Testing Station research",
-    "But Zone B exists precisely because 'the house held' cannot be guaranteed for a 1974 low-set timber structure in Category 4 conditions",
+    "You were in a zone told to leave. If the storm surge had arrived, the strongest room in the house would not have helped",
     "Next time: know your zone before the storm forms. Decide to leave when Ray knocks on the door.",
-    "The Queensland Floods Commission 2012 found that past shelter-in-place survival is the strongest predictor of future non-compliance — and future non-compliance eventually encounters a storm the house cannot survive"
+    "Getting through one cyclone says nothing about the next one. Decide on the current warning, not the last storm"
   ]},
 
 out_survivable_road:{outcome:"survivable",
@@ -1098,12 +1096,12 @@ The highway behind you closed at midnight. You crossed with 40 minutes to spare.
 
 Leaving three hours earlier — when Ray knocked — would have been dry roads and clear conditions at 90km/h. Instead it was 60km/h into rain and debris for two hours.
 
-Both paths end at the evacuation centre. One of them was significantly safer.`,
+Both paths end at the same shelter. One of them was significantly safer.`,
   lessons:[
     "Leaving early gives you the road conditions that exist before outer bands arrive — not the conditions that exist after",
     "The window between 'should consider leaving' and 'do not attempt to drive' can be as short as three hours in a fast-moving system",
     "Acting on informal triggers (Ray) early produces clear highway conditions; acting on Emergency Warnings often means difficult driving",
-    "Know your zone before the storm — so that when someone tells you it is Category 4 and you are in Zone B, you do not need to check"
+    "Know your zone before the storm — so that when your zone is told to leave, you do not need to check"
   ]},
 
 out_critical_garage:{outcome:"critical",
@@ -1113,13 +1111,13 @@ The James Cook University Cyclone Testing Station has documented roller door fai
 
 You were in a garage because you had not left when you should have.
 
-Zone B. Category 4. 1974 low-set timber structure. Mandatory evacuation.
+A Category 4. A 1974 low-set timber house. An evacuation zone told to leave.
 
 Every piece of information you needed to make the right decision was available to you before Ray knocked on your door.`,
   lessons:[
     "Garages are among the most dangerous shelter locations in cyclones — roller doors fail under positive pressure, creating the pressure differential that lifts roofs",
     "JCU Cyclone Testing Station research: the interior bathroom on a load-bearing wall is the correct shelter-in-place location in a domestic dwelling",
-    "Zone B mandatory evacuation is not a recommendation — it reflects an engineering assessment that your building cannot reliably withstand Category 3+ loads",
+    "When your evacuation zone is told to leave, treat it as an order, not a suggestion",
     "Past cyclone survival in the same house creates the false confidence that most commonly precedes serious injury in Queensland cyclone research"
   ]}
 
@@ -1132,7 +1130,6 @@ Every piece of information you needed to make the right decision was available t
 flood:{
   label:"FLASH FLOOD // LISMORE NSW",
   maxDecisions:7,
-  maxScore:128,
   scenes:{
 
 s0:{loc:"LISMORE NSW — MONDAY NIGHT",atmo:"calm",logTime:"",logSit:"",prompt:null,noLog:true,
@@ -1459,7 +1456,6 @@ You now know this. Really know it.`,
 blackout:{
   label:"GRID FAILURE // SE AUSTRALIA",
   maxDecisions:6,
-  maxScore:128,
   scenes:{
 
 s0:{loc:"SE AUSTRALIA — FRIDAY 3:48PM",atmo:"calm",logTime:"",logSit:"",prompt:null,noLog:true,
@@ -1493,7 +1489,7 @@ Your phone signal is currently strong. Phone towers run on battery backup — ty
 
 You have a window to make phone calls while signal holds.`,
   choices:[
-    {text:"Identify the insulin situation first — call the pharmacy before anything else",next:"s2a",score:22,logQ:"good",logEffect:"Right priority. The pharmacy answered. They had guidance on the temperature window and backup cold storage."},
+    {text:"Identify the insulin situation first — call the pharmacy before anything else",next:"s2a",flag:"medicalFirst",score:22,logQ:"good",logEffect:"Right priority. The pharmacy answered. They had guidance on the temperature window and backup cold storage."},
     {text:"Call the energy company — get an actual ETA before making any other decisions",next:"s2b",score:8,logQ:"ok",logEffect:"The energy company had no ETA. 18 minutes on hold. The pharmacy was now busy."},
     {text:"Fill every container with water and get the ice situation sorted first",next:"s2c",score:10,logQ:"ok",logEffect:"Useful. But the insulin question was more time-sensitive than the water question."}
   ]},
@@ -1503,7 +1499,7 @@ s2a:{loc:"YOUR PHONE — 4:08PM",atmo:"tense",
   prompt:"The pharmacist is speaking quickly — they are handling a lot of calls.",
   text:`The pharmacy answers on the third ring.
 
-The pharmacist says: insulin is stable at room temperature — up to 25°C — for about four weeks. Your issue is the heat, not the outage itself. If the house is currently 28°C and trending up, you have a few hours before the temperature inside the fridge rises above 25°C. After that, you want to move it somewhere cooler.
+The pharmacist says: insulin is stable at room temperature — up to 25°C — for about four weeks. Your issue is the heat, not the outage itself. If the house is currently 28°C and trending up, keep the fridge shut. It stays cold for about four hours. Before then, move the insulin to a cooler bag. Leave it in its box, wrap it in a towel, and never let it touch the ice. Insulin that has frozen has to be thrown out.
 
 She also says: the pharmacy backup generator has been tested but we are not confident it will run through an extended outage. We are recommending patients find alternative cold storage. A cooler bag with ice from the supermarket will maintain temperature for six to eight hours. If the outage goes longer than eight hours, contact the hospital for priority dispensing of a replacement vial.
 
@@ -1513,7 +1509,7 @@ Signal is still strong. It has been 20 minutes.`,
   choices:[
     {text:"Get ice from the supermarket now while the car and signal both work",next:"s3_ice",score:18,logQ:"good",logEffect:"You got ice. 20 minutes round trip. Signal dropped partway back. The cooler bag bought you 8 hours."},
     {text:"Check cash situation first — if everything fails you need cash",next:"s3_cash",score:14,logQ:"good",logEffect:"You had $80 in the house. You used $60 of it at the petrol station that still had a manual till."},
-    {text:"The house will cool down tonight — monitor and manage it here",next:"s3_wait",score:2,logQ:"bad",logEffect:"The house peaked at 37°C inside before midnight. Insulin stability was compromised by hour 4."}
+    {text:"The house will cool down tonight — monitor and manage it here",next:"s3_wait",score:2,logQ:"bad",logEffect:"The house peaked at 37°C inside before midnight. Once the fridge warmed up, the insulin was at risk."}
   ]},
 
 s2b:{loc:"YOUR PHONE — 4:10PM",atmo:"tense",
@@ -1555,7 +1551,7 @@ She is right. The water situation is manageable. The insulin situation has a sho
 s2a_delayed:{loc:"YOUR PHONE — 4:43PM",atmo:"critical",
   logTime:"4:43pm",logSit:"Pharmacy answered after 35 minutes. Signal has dropped. The guidance is the same.",
   prompt:"Ice and a cooler bag. Hospital number written down.",
-  text:`The pharmacist gives you the same guidance: cooler bag with ice, 6-8 hours, hospital number for extended outage.
+  text:`The pharmacist gives you the same guidance: cooler bag with ice, insulin in its box and wrapped in a towel so it cannot freeze, 6-8 hours, hospital number for extended outage.
 
 You write it on paper.
 
@@ -1575,7 +1571,7 @@ s3_drive_pharmacy:{loc:"YOUR CAR — 4:20PM",atmo:"tense",
   prompt:null,
   text:`The pharmacy is three streets from an affected area and has partial power from a small generator.
 
-The pharmacist comes to the counter with a cold pack and a zip-lock bag. She says: put the insulin in this. One of these cold packs is good for about six hours, then you need to rotate it — we can give you two.
+The pharmacist comes to the counter with a cold pack and a zip-lock bag. She says: leave the insulin in its box, put it in the bag and wrap it in a towel so it never touches the cold pack. If it freezes, you cannot use it. One of these cold packs is good for about six hours, then you need to rotate it — we can give you two.
 
 She also writes down the hospital number and says: if the outage runs past midnight, call this number and explain the situation. They have a priority dispensing arrangement for insulin-dependent patients during extended grid failures.
 
@@ -1626,9 +1622,9 @@ By 7pm: 31°C inside.
 By 10pm: 35°C.
 By midnight: 37°C.
 
-The fridge interior is the same temperature as the room — it lost its cold within two hours.
+The fridge interior is the same temperature as the room — it lost its cold about four hours after the power went off.
 
-The insulin has been above 25°C for six hours. It appears unchanged. Insulin that has been heat-damaged looks identical to uncompromised insulin. The degradation is molecular.
+The insulin has been above 25°C for hours. It appears unchanged. Insulin that has been heat-damaged looks identical to uncompromised insulin. The degradation is molecular.
 
 Your mother-in-law takes her evening dose from the compromised vial.
 
@@ -1677,7 +1673,7 @@ The 2016 SA Independent Review found that the most vulnerable households during 
 
 You anticipated one.`,
   choices:[
-    {text:"Manage the night and see what the morning brings",next:"out_prepared_a",score:16,logQ:"good",logEffect:"Power restored to your suburb at 6:40am. 14 hours 52 minutes without power. The cooler held throughout."}
+    {text:"Manage the night and see what the morning brings",next:"out_prepared_a",nextIf:{flag:"medicalFirst",next:"out_hidden"},score:16,logQ:"good",logEffect:"Power restored to your suburb at 6:40am. 14 hours 52 minutes without power. The cooler held throughout."}
   ]},
 
 out_prepared_a:{outcome:"prepared",
@@ -1707,7 +1703,7 @@ Power was restored at 11:20am the following day. 19 hours 32 minutes.
 The SA Independent Review found that extended outages disproportionately affected households with medical vulnerabilities. Your household had one. The preparation gap — no ice, no cash, degraded pharmacy contact — turned a manageable situation into a stressful one.`,
   lessons:[
     "The pharmacy is the first call in any outage involving refrigerated medication — while signal holds",
-    "A cooler bag with ice costs under $15 at the supermarket — it is the simplest solution to refrigerated medication vulnerability in a power outage",
+    "A cooler bag with ice is the simplest way to protect refrigerated medication. Keep insulin in its box, wrapped in a towel, so it never touches the ice or freezes",
     "Cash at home means you can buy supplies when digital payment infrastructure fails — which it does within hours of an extended outage",
     "The 2016 SA Flinders Medical Centre generator failure shows that 'they will have backup power' is not a guarantee — hospitals, pharmacies and towers all have backup systems that can fail"
   ]},
@@ -1715,7 +1711,7 @@ The SA Independent Review found that extended outages disproportionately affecte
 out_critical_insulin:{outcome:"critical",
   finalText:`A very difficult night.
 
-The insulin was above 25°C for more than six hours before the dose was taken. Insulin compromised by heat produces unpredictable glycaemic control — sometimes too high, sometimes erratic. The consequences are not immediate and they are not always visible.
+The insulin was above 25°C for hours before the dose was taken. Insulin compromised by heat produces unpredictable glycaemic control — sometimes too high, sometimes erratic. The consequences are not immediate and they are not always visible.
 
 Your mother-in-law's blood glucose levels were elevated in the morning. The GP said watch carefully for the next 48 hours.
 
@@ -1743,7 +1739,7 @@ Power came back at 6:40am. Your mother-in-law had her morning injection from unc
   lessons:[
     "Identify your household's single most critical power-dependent need before any outage — and know the specific backup plan for it",
     "Phone signal is your most time-sensitive resource in an extended outage — use it for the highest-priority call first, not the most obvious one",
-    "A cooler bag, cold packs, and the pharmacy's direct line are a complete insulin emergency plan for a power outage — they cost under $30 to have ready",
+    "A cooler bag, cold packs, a towel to stop the insulin freezing, and the pharmacy's direct line are a simple insulin plan for a power outage",
     "The 2016 SA Independent Review found cascading failures across payment, communication and medical infrastructure within hours — cash, battery radio, and printed contact numbers are not paranoia, they are the gap-fillers when digital infrastructure fails"
   ]}
 
@@ -1756,7 +1752,7 @@ Power came back at 6:40am. Your mother-in-law had her morning injection from unc
 
 let G = {
   scenario: null, sceneId: null, score: 0, decisions: 0,
-  log: [], hiddenPath: false, hiddenText: '',
+  log: [], hiddenPath: false, hiddenText: '', marks: [], flags: {},
   timerID: null, timerVal: 0, timerMax: 0, typeID: null
 };
 
@@ -1768,7 +1764,7 @@ const TIERS = {
 };
 
 function startScenario(id) {
-  G = { scenario: SCENARIOS[id], sceneId: null, score: 0, decisions: 0, log: [], hiddenPath: false, hiddenText: '', timerID: null, timerVal: 0, timerMax: 0, typeID: null };
+  G = { scenario: SCENARIOS[id], sceneId: null, score: 0, decisions: 0, log: [], hiddenPath: false, hiddenText: '', marks: [], flags: {}, timerID: null, timerVal: 0, timerMax: 0, typeID: null };
   document.getElementById('screen-title').style.display = 'none';
   document.getElementById('screen-game').style.display = 'block';
   document.getElementById('screen-outcome').style.display = 'none';
@@ -1824,6 +1820,15 @@ function choose(choice, sc) {
   stopTimer();
   document.querySelectorAll('.cbtn').forEach(b => b.disabled = true);
   G.score += (choice.score || 0);
+  // Score each real decision against the best option on offer, so the best
+  // choices always add up to 100% whichever way the story branches.
+  if (!choice.noLog && sc.choices.length > 1) {
+    const best = Math.max(...sc.choices.map(c => c.score || 0));
+    if (best > 0) G.marks.push(Math.max(0, choice.score || 0) / best);
+  }
+  if (choice.flag) G.flags[choice.flag] = true;
+  const next = choice.nextIf && G.flags[choice.nextIf.flag] ? choice.nextIf.next : choice.next;
+  if (next !== choice.next) G.hiddenPath = true;
 
   if (!choice.noLog && sc.logSit) {
     G.log.push({
@@ -1842,9 +1847,9 @@ function choose(choice, sc) {
     cEl.textContent = choice.logEffect;
     const cls = choice.logQ === 'bad' ? 'bad' : choice.logQ === 'ok' ? 'warn' : '';
     cEl.className = 'consequence show ' + cls;
-    setTimeout(() => { cEl.className = 'consequence'; advance(choice.next); }, 1600);
+    setTimeout(() => { cEl.className = 'consequence'; advance(next); }, 1600);
   } else {
-    setTimeout(() => advance(choice.next), 200);
+    setTimeout(() => advance(next), 200);
   }
 }
 
@@ -1901,13 +1906,14 @@ function showOutcome(id) {
   if (G.typeID) { clearInterval(G.typeID); G.typeID = null; }
 
   const sc = G.scenario.scenes[id] || {};
-  const pct = Math.min(100, Math.max(0, Math.round((G.score / G.scenario.maxScore) * 100)));
+  const avg = G.marks.length ? G.marks.reduce((a, b) => a + b, 0) / G.marks.length : 0;
+  let pct = Math.min(100, Math.round(avg * 100));
 
   let tier = sc.outcome;
   if (!tier || tier === 'perfect' && !G.hiddenPath) {
     tier = pct >= 80 ? 'prepared' : pct >= 45 ? 'survivable' : 'critical';
   }
-  if (G.hiddenPath && sc.outcome === 'perfect') tier = 'perfect';
+  if (G.hiddenPath && sc.outcome === 'perfect') { tier = 'perfect'; pct = 100; }
 
   const t = TIERS[tier] || TIERS.survivable;
 
@@ -2015,7 +2021,7 @@ function updateCardBadges(completed) {
 function resetGame() {
   stopTimer();
   if (G.typeID) clearInterval(G.typeID);
-  G = { scenario: null, sceneId: null, score: 0, decisions: 0, log: [], hiddenPath: false, hiddenText: '', timerID: null, timerVal: 0, timerMax: 0, typeID: null };
+  G = { scenario: null, sceneId: null, score: 0, decisions: 0, log: [], hiddenPath: false, hiddenText: '', marks: [], flags: {}, timerID: null, timerVal: 0, timerMax: 0, typeID: null };
   document.getElementById('screen-outcome').style.display = 'none';
   document.getElementById('screen-game').style.display = 'none';
   const t = document.getElementById('screen-title');
