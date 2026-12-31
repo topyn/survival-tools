@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Australian Emergency Dashboard — Survival Storehouse</title>
+<meta name="description" content="Official Australian warning sources for every state and territory on one page. Save it before you need it.">
+<link rel="canonical" href="https://tools.survivalstorehouse.com/emergency_dashboard.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Survival Storehouse Australia">
+<meta property="og:title" content="Australian Emergency Dashboard">
+<meta property="og:description" content="Official Australian warning sources for every state and territory on one page. Save it before you need it.">
+<meta property="og:url" content="https://tools.survivalstorehouse.com/emergency_dashboard.html">
+<meta property="og:image" content="https://tools.survivalstorehouse.com/share-emergency_dashboard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -125,6 +136,7 @@
     .alert-banner.show { flex-wrap: wrap; }
   }
 </style>
+<script src="next-step.js"></script>
 <script defer src="track.js"></script>
 </head>
 <body>
@@ -179,7 +191,7 @@
         <strong>AusAlert is now live.</strong> Australia's national warning system started on 1 October 2026. It sends emergency messages to compatible phones near an emergency, and they can still get through when mobile networks are busy. Your phone needs to be switched on, out of aeroplane mode and in range of a 4G or 5G tower. Keep its software up to date too. States can still send SMS warnings through the older Emergency Alert system.
         <div class="ausalert-actions">
           <a href="https://www.ausalert.gov.au" target="_blank" rel="noopener" class="ausalert-btn primary">About AusAlert →</a>
-          <a href="https://wiki.survivalstorehouse.com/wiki/AusAlert_and_the_Australian_Warning_System" target="_blank" rel="noopener" class="ausalert-btn secondary">Wiki guide →</a>
+          <a href="https://wiki.survivalstorehouse.com/wiki/Australian_Warning_Systems" target="_blank" rel="noopener" class="ausalert-btn secondary">Wiki guide →</a>
         </div>
       </div>
     </div>
@@ -482,23 +494,15 @@
           <div class="prep-card-title">Disaster History</div>
           <div class="prep-card-desc">Major Australian emergencies since 2000</div>
         </a>
-        <a href="https://wiki.survivalstorehouse.com" class="prep-card">
-          <div class="prep-card-icon">📖</div>
-          <div class="prep-card-title">Survival Wiki</div>
-          <div class="prep-card-desc">195+ Australian survival guides — free and offline</div>
-        </a>
-        <a href="https://survivalstorehouse.com.au/product/battle-box-long-term-survival-kit-in-authentic-military-ammo" class="prep-card" target="_blank" rel="noopener">
-          <div class="prep-card-icon">🎒</div>
-          <div class="prep-card-title">Battle Box</div>
-          <div class="prep-card-desc">Food, water and first aid in an ammo tin — $150 delivered</div>
-        </a>
-        <a href="https://survivalstorehouse.com.au/shop" class="prep-card" target="_blank" rel="noopener">
-          <div class="prep-card-icon">🛒</div>
-          <div class="prep-card-title">Shop All Kits</div>
-          <div class="prep-card-desc">Battle Box, Ready Kit, Tactical Tin, Biscuits</div>
+        <a href="plan_builder.html" class="prep-card">
+          <div class="prep-card-icon">📄</div>
+          <div class="prep-card-title">Plan Builder</div>
+          <div class="prep-card-desc">Make a plan for your household and print it</div>
         </a>
       </div>
     </div>
+
+    <div id="next-step"></div>
 
     <div class="disclaimer">
       This dashboard links to official Australian Government emergency services. Survival Storehouse is not affiliated with any government agency.<br>
@@ -509,6 +513,14 @@
   </div><!-- /wrap -->
 
 <script>
+  window.SSNext?.done('emergency_dashboard');
+  window.SSNext?.show('next-step', {
+    learned: 'Bookmark this page now, and check your state’s warnings on a normal day so you know where to look.',
+    guides: ['warnings', 'comms'],
+    next: ['my-area.html', 'My Area', 'shows the hazards to plan for where you live.'],
+    gear: 'The ' + SSNext.gear.box + ' has food, water and first aid in an ammo tin.'
+  });
+
   // Update time
   function updateTime() {
     const now = new Date();

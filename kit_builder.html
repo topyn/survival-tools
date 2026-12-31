@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Build Your Emergency Kit — Survival Storehouse</title>
+<meta name="description" content="Four quick questions to find an emergency kit that suits your household and budget.">
+<link rel="canonical" href="https://tools.survivalstorehouse.com/kit_builder.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Survival Storehouse Australia">
+<meta property="og:title" content="Emergency Kit Finder">
+<meta property="og:description" content="Four quick questions to find an emergency kit that suits your household and budget.">
+<meta property="og:url" content="https://tools.survivalstorehouse.com/kit_builder.html">
+<meta property="og:image" content="https://tools.survivalstorehouse.com/share-kit_builder.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -599,6 +610,7 @@
     .btn-shop { width: 100%; }
   }
 </style>
+<script src="next-step.js"></script>
 <script defer src="track.js"></script>
 </head>
 <body>
@@ -865,6 +877,8 @@ function render() {
         </div>
       </div>
 
+      <div id="next-step"></div>
+
       <div class="quiz-footer">
         Questions? Email us at <a href="mailto:sales@survivalstorehouse.com" style="color:var(--gt)">sales@survivalstorehouse.com</a>
         or visit <a href="https://survivalstorehouse.com.au/" style="color:var(--gt)" target="_blank" rel="noopener">survivalstorehouse.com.au</a><br>
@@ -872,6 +886,12 @@ function render() {
       </div>
     `;
 
+    window.SSNext?.done('kit_builder');
+    window.SSNext?.show('next-step', {
+      learned: 'A kit helps, but knowing your risks and having a plan matter more. Both are free.',
+      guides: [{ fire:'bushfire', flood:'flood', power:'power', supply:'supply' }[answers.concern], answers.location === 'mobile' ? 'vehicle' : 'water', answers.budget === 'low' ? 'budget' : 'hours72'],
+      next: ['plan_builder.html', 'Plan Builder', 'turns this into a plan you can print.']
+    });
     updateProgress();
     return;
   }

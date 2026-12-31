@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>72-Hour Emergency Kit Checklist — Survival Storehouse</title>
+<meta name="description" content="Tick what you already have, see what is missing, and print your list. Free, no sign-up.">
+<link rel="canonical" href="https://tools.survivalstorehouse.com/checklist.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Survival Storehouse Australia">
+<meta property="og:title" content="72-Hour Emergency Kit Checklist">
+<meta property="og:description" content="Tick what you already have, see what is missing, and print your list. Free, no sign-up.">
+<meta property="og:url" content="https://tools.survivalstorehouse.com/checklist.html">
+<meta property="og:image" content="https://tools.survivalstorehouse.com/share-checklist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -79,7 +90,7 @@
   .gaps-list li { font-size:13px; color:rgba(255,255,255,.75); display:flex; align-items:center; gap:8px; }
   .gaps-list li::before { content:'!'; display:flex; align-items:center; justify-content:center; width:16px; height:16px; border-radius:50%; background:var(--ob); font-size:12px; font-weight:700; color:#fff; flex-shrink:0; }
   .shop-note { font-size:13px; color:var(--mu); line-height:1.6; border-top:1px solid rgba(255,255,255,.08); padding-top:12px; }
-  .shop-note a { color:var(--gt); text-decoration:none; }
+  .why { white-space:nowrap; } .why a { color:var(--gt); font-size:13px; }
 
   /* APP CALLOUT */
   .app-callout { background:rgba(82,183,136,.06); border:1.5px solid rgba(82,183,136,.2); border-radius:10px; padding:18px 22px; margin-top:16px; }
@@ -138,6 +149,7 @@
   }
   .prt { display:none; }
 </style>
+<script src="next-step.js"></script>
 <script defer src="track.js"></script>
 </head>
 <body>
@@ -183,15 +195,9 @@
   <div class="gaps" id="gaps">
     <div class="gaps-title">⚠ Items still needed</div>
     <ul class="gaps-list" id="glist"></ul>
-    <div class="shop-note">
-      Missing food or water? Our <a href="https://survivalstorehouse.com.au/product/battle-box-long-term-survival-kit-in-authentic-military-ammo" target="_blank">Battle Box</a>, <a href="https://survivalstorehouse.com.au/product/the-ready-kit" target="_blank">Ready Kit</a> and <a href="https://survivalstorehouse.com.au/product/24-pack-high-energy-biscuits-2045-expiry-date" target="_blank">24-Pack Biscuits</a> cover the essentials with 20-year shelf life. Free shipping Australia-wide.
-    </div>
   </div>
 
-  <div class="app-callout">
-    <div class="app-callout-title">📲 Take this checklist offline</div>
-    <div class="app-callout-text">The Survival Storehouse App integrates with our wiki — cache survival guides, checklists and emergency plans to your phone for access without signal. When emergencies happen, networks fail first. <a href="https://survivalstorehouse.com.au/app" target="_blank">Learn more about the app →</a></div>
-  </div>
+  <div id="next-step"></div>
 
   <div class="btn-row">
     <button class="btn-print" onclick="doPrint()">🖨 Print My Checklist</button>
@@ -275,6 +281,22 @@ const cats = [
   ]},
 ];
 
+// If they made a plan, use its household size for the water figure.
+const plan = window.SSNext?.read('ss_ep_state') || {};
+const people = (Number(plan.adults) || 0) + (Number(plan.children) || 0);
+if(people) cats[0].items[0].t = 'For the ' + people + (people===1 ? ' person' : ' people') + ' in your plan for 3 days = ' + people*12 + ' litres';
+
+// The guide that explains why an item matters. Items with no useful guide are left out.
+const WHY = {
+  Water_0:'water', Water_1:'waterClean', Water_2:'waterClean', Water_3:'water',
+  Food_0:'food', Food_1:'food', Food_2:'food', Food_4:'family', Food_5:'pets',
+  'First Aid_0':'firstAid', 'First Aid_1':'meds', 'First Aid_4':'firstAid',
+  Documents_0:'documents', Documents_1:'documents', Documents_2:'comms', Documents_3:'power',
+  Communication_0:'radio', Communication_1:'lighting', Communication_4:'comms',
+  'Light & Power_0':'lighting', 'Light & Power_1':'lighting', 'Light & Power_3':'lighting',
+  'Tools & Safety_2':'gloves', 'Tools & Safety_3':'smoke', 'Special Needs_0':'family', 'Special Needs_3':'family',
+};
+
 // Ticks are kept in this browser only, so the list is still here next visit.
 const STORE='ss_checklist';
 let ticked = {};
@@ -305,13 +327,26 @@ function updateScore() {
 
 function updateGaps() {
   const gaps=[];
-  cats.forEach(c=>c.items.forEach((it,i)=>{ if(!ticked[c.name+'_'+i]) gaps.push({n:it.n,e:it.e}); }));
+  cats.forEach(c=>c.items.forEach((it,i)=>{ if(!ticked[c.name+'_'+i]) gaps.push({n:it.n,e:it.e,w:WHY[c.name+'_'+i]}); }));
+  showNext(gaps);
   const el=document.getElementById('gaps');
   if(!countTicked()){ el.style.display='none'; return; }
   el.style.display='block';
   const ess=gaps.filter(g=>g.e), non=gaps.filter(g=>!g.e);
   document.getElementById('glist').innerHTML=[...ess,...non].slice(0,12)
-    .map(g=>`<li>${g.n}${g.e?' <span style="color:var(--ot);font-size:12px;font-weight:600">(essential)</span>':''}</li>`).join('');
+    .map(g=>`<li>${g.n}${g.e?' <span style="color:var(--ot);font-size:12px;font-weight:600">(essential)</span>':''}${g.w&&window.SSNext?` <span class="why">${SSNext.guideLink(g.w,'Learn why')}</span>`:''}</li>`).join('');
+}
+
+function showNext(gaps) {
+  const done=countTicked(), missing=gaps.filter(g=>g.e);
+  window.SSNext?.show('next-step', {
+    learned: !done ? 'Tick what you already have. Most homes have more than they think.'
+      : missing.length ? 'You have '+missing.length+' essential '+(missing.length===1?'item':'items')+' to go. You probably own some of them already.'
+      : 'You have every essential item. Check dates and batteries twice a year.',
+    guides: [...missing.map(g=>g.w).filter(Boolean).filter((w,i,a)=>a.indexOf(w)===i).slice(0,3), 'hours72'],
+    next: ['plan_builder.html', 'Plan Builder', 'covers what to do and where to go.'],
+    gear: 'The '+SSNext.gear.ready+' has long-life food, 4 litres of water and first aid. Store extra water as well.'
+  });
 }
 
 function updateCatProgress() {

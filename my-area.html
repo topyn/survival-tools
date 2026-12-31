@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Area — Australian Emergency & Preparedness Dashboard | Survival Storehouse</title>
+<meta name="description" content="Enter your suburb to see the forecast, the hazards to plan for, and official warnings for your state. Free, no sign-up.">
+<link rel="canonical" href="https://tools.survivalstorehouse.com/my-area.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Survival Storehouse Australia">
+<meta property="og:title" content="My Area: Weather, Hazards and Warnings">
+<meta property="og:description" content="Enter your suburb to see the forecast, the hazards to plan for, and official warnings for your state. Free, no sign-up.">
+<meta property="og:url" content="https://tools.survivalstorehouse.com/my-area.html">
+<meta property="og:image" content="https://tools.survivalstorehouse.com/share-my-area.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -149,6 +160,7 @@ body::before { content:''; position:fixed; inset:0; background: radial-gradient(
 .hazard-text { flex:1; }
 .hazard-name { font-size:14px; font-weight:500; }
 .hazard-note { font-size:12px; color:var(--mu); line-height:1.4; margin-top:2px; }
+.hazard-note a { color:var(--gt); }
 .hazard-row .status-pill { white-space:nowrap; }
 /* FUEL */
 .fuel-station { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.05); }
@@ -179,6 +191,7 @@ body::before { content:''; position:fixed; inset:0; background: radial-gradient(
 /* DISCLAIMER */
 .disclaimer { font-size:12px; color:rgba(255,255,255,.78); line-height:1.7; text-align:center; margin-top:32px; }
 </style>
+<script src="next-step.js"></script>
 <script defer src="track.js"></script>
 </head>
 <body>
@@ -369,7 +382,7 @@ body::before { content:''; position:fixed; inset:0; background: radial-gradient(
         <div class="link-card-desc">170+ free Australian survival guides</div>
       </a>
     </div>
-    <p class="kit-line" style="font-size:14px;line-height:1.6;color:var(--mu);text-align:center;max-width:620px;margin:20px auto;">Still need the basics at home? The <a href="https://survivalstorehouse.com.au/product/the-ready-kit" target="_blank" rel="noopener" style="color:var(--gt)">Ready Kit</a> has long-life food, 4 litres of water and a first aid kit in one pack.</p>
+    <div id="next-step"></div>
 
   </div><!-- /results -->
 
@@ -524,11 +537,11 @@ function getHazardProfile(lat, lon, state) {
   const cycloneFringe = lat > -29.5 && (lon > 149 || lon < 117);
   const cyclone = nearCoastNorth ? 'High' : cycloneFringe ? 'Medium' : 'Low';
   return [
-    { icon:'🔥', name:'Bushfire and grassfire', level:'High', note:'Any home near bush, grass or farmland. Embers and grassfires can reach suburbs too.' },
-    { icon:'🌊', name:'Flooding', level:'High', note:'Look up your address on your council flood map. Flash floods can happen away from rivers.' },
-    { icon:'☀️', name:'Extreme heat', level:state==='TAS' ? 'Medium' : 'High', note:'Heatwaves kill more Australians than any other natural hazard.' },
-    { icon:'⛈️', name:'Severe storms', level:'High', note:'Damaging wind, hail and power cuts can happen anywhere.' },
-    { icon:'🌀', name:'Cyclone', level:cyclone, note:
+    { icon:'🔥', name:'Bushfire and grassfire', guide:'bushfire', plan:'Bushfire', level:'High', note:'Any home near bush, grass or farmland. Embers and grassfires can reach suburbs too.' },
+    { icon:'🌊', name:'Flooding', guide:'floodRisk', plan:'Flood', level:'High', note:'Look up your address on your council flood map. Flash floods can happen away from rivers.' },
+    { icon:'☀️', name:'Extreme heat', guide:'heat', plan:'Heatwave', level:state==='TAS' ? 'Medium' : 'High', note:'Heatwaves kill more Australians than any other natural hazard.' },
+    { icon:'⛈️', name:'Severe storms', guide:'power', plan:'Severe Storm', level:'High', note:'Damaging wind, hail and power cuts can happen anywhere.' },
+    { icon:'🌀', name:'Cyclone', guide:'cyclone', plan:'Cyclone', level:cyclone, note:
       cyclone==='High' ? 'Season runs November to April. Know your evacuation zone.' :
       cyclone==='Medium' ? 'Less often than further north, but cyclones do reach this far south.' :
       'Unlikely to hit directly, but the leftovers can bring heavy rain and flooding.' },
@@ -543,7 +556,7 @@ function hazardRowsHtml(hazards) {
   return hazards.map(h => `
       <div class="hazard-row">
         <div class="hazard-icon">${h.icon}</div>
-        <div class="hazard-text"><div class="hazard-name">${h.name}</div><div class="hazard-note">${h.note}</div></div>
+        <div class="hazard-text"><div class="hazard-name">${h.name}</div><div class="hazard-note">${h.note}${h.guide&&window.SSNext?' '+SSNext.guideLink(h.guide,'Guide: '+SSNext.guide(h.guide).title.toLowerCase()):''}</div></div>
         <div>${pill(levelToPill(h.level), LEVEL_WORDS[h.level])}</div>
       </div>`).join('');
 }
@@ -727,6 +740,17 @@ async function doSearch() {
 
     document.getElementById('hazard-rows').innerHTML = hazardRowsHtml(getHazardProfile(lat, lon, stateCode));
     showFuel(stateCode);
+
+    // Remember the place for the Plan Builder (kept in this browser only)
+    const planFor = getHazardProfile(lat, lon, stateCode).filter(h => h.plan && h.level==='High').map(h => h.plan);
+    window.SSNext?.write('ss_area', { name: locName, hazards: planFor });
+    window.SSNext?.done('my-area');
+    window.SSNext?.show('next-step', {
+      learned: 'You know what to plan for in your area. The next job is deciding what you will do, while it is quiet.',
+      guides: ['warnings', 'hours72', 'leave'],
+      next: ['plan_builder.html', 'Plan Builder', 'uses this place and its hazards to start your plan.'],
+      gear: 'The ' + SSNext.gear.ready + ' has long-life food, 4 litres of water and first aid.'
+    });
 
     // State links
     const links = getStateLinks(stateCode);

@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Emergency Preparedness Tools — Survival Storehouse Australia</title>
+<link rel="canonical" href="https://tools.survivalstorehouse.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Survival Storehouse Australia">
+<meta property="og:title" content="Free Emergency Preparedness Tools">
+<meta property="og:description" content="Free tools to work out your risks, make a plan and check your kit. Made for Australian conditions, no sign-up.">
+<meta property="og:url" content="https://tools.survivalstorehouse.com/">
+<meta property="og:image" content="https://tools.survivalstorehouse.com/share-index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Free interactive emergency preparedness tools for Australians. Emergency plan builder, survival scenario simulator, 72-hour checklist, kit finder, live emergency dashboard and disaster history timeline.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -132,6 +142,7 @@ body::before { content:''; position:fixed; inset:0; background:
 .footer-link:hover { color:#fff; }
 .footer-note { font-size:15px; font-weight:600; color:rgba(255,255,255,.78); margin-top:6px; text-align:right; }
 </style>
+<script src="next-step.js"></script>
 <script defer src="track.js"></script>
 </head>
 <body>
@@ -172,6 +183,7 @@ body::before { content:''; position:fixed; inset:0; background:
 
   <!-- TOOLS -->
   <div class="tools-title">The Tools</div>
+  <p id="progress" style="display:none;text-align:center;font-size:15px;color:var(--mu);margin:-6px 0 20px"></p>
 
   <!-- Row 1: My Area + Checklist -->
   <div class="tools-grid" style="margin-bottom:16px">
@@ -375,5 +387,23 @@ body::before { content:''; position:fixed; inset:0; background:
   </footer>
 
 </div>
+<script>
+// Show which tools this person has tried. Read from this browser only.
+(function () {
+  if (!window.SSNext) return;
+  const order = [['my-area','My Area'],['plan_builder','Plan Builder'],['checklist','72-Hour Checklist'],['scenario','Survival Simulator'],
+    ['timeline','Disaster History'],['emergency_dashboard','Emergency Dashboard'],['kit_builder','Kit Finder']];
+  const tried = SSNext.tried(), used = order.filter(t => tried[t[0]]), next = order.find(t => !tried[t[0]]);
+  if (!used.length) return;
+  used.forEach(t => {
+    const title = document.querySelector('.tool-card[href="' + t[0] + '.html"] .card-title');
+    if (title) title.insertAdjacentHTML('beforeend', ' <span style="font-size:14px;color:var(--gt);white-space:nowrap">✓ Tried</span>');
+  });
+  const p = document.getElementById('progress');
+  p.style.display = 'block';
+  p.innerHTML = 'You’ve tried ' + used.length + ' of ' + order.length + ' tools.' +
+    (next ? ' Next up: <a href="' + next[0] + '.html" style="color:var(--gt)">' + next[1] + '</a>.' : ' That’s all of them.');
+})();
+</script>
 </body>
 </html>

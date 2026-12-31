@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Survival Scenario Simulator — Survival Storehouse Australia</title>
+<meta name="description" content="Bushfire, flood, cyclone or blackout. Make the choices, see what happens, and learn why. Free, no sign-up.">
+<link rel="canonical" href="https://tools.survivalstorehouse.com/scenario.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Survival Storehouse Australia">
+<meta property="og:title" content="Survival Scenario Simulator">
+<meta property="og:description" content="Bushfire, flood, cyclone or blackout. Make the choices, see what happens, and learn why. Free, no sign-up.">
+<meta property="og:url" content="https://tools.survivalstorehouse.com/scenario.html">
+<meta property="og:image" content="https://tools.survivalstorehouse.com/share-scenario.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Oswald:wght@400;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -94,6 +105,7 @@ main{max-width:800px;margin:0 auto;padding:48px 24px 100px}
 .lessons-list{display:flex;flex-direction:column;gap:12px}
 .lesson{display:flex;gap:12px;font-size:14px;line-height:1.55;color:var(--text)}
 .lesson-arrow{color:var(--gt);flex-shrink:0;font-family:"Share Tech Mono",monospace;margin-top:1px}
+.story-learn{font-size:15px;margin-top:6px}.story-learn a{color:var(--gt)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
 .btn-p{background:var(--gl);color:#000;font-family:"Oswald",sans-serif;font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:none;border-radius:3px;padding:14px 28px;cursor:pointer;text-decoration:none;display:inline-block;transition:.2s}
 .btn-p:hover{background:#6fcf97;transform:translateY(-1px)}.btn-p.amber{background:var(--amber)}.btn-p.amber:hover{background:#f6b87a}
@@ -103,6 +115,7 @@ main{max-width:800px;margin:0 auto;padding:48px 24px 100px}
 @keyframes flash-r{0%{background:transparent}40%{background:rgba(230,57,70,.14)}100%{background:transparent}}
 .flash{animation:flash-r .7s ease}
 </style>
+<script src="next-step.js"></script>
 <script defer src="track.js"></script>
 </head>
 <body>
@@ -186,7 +199,7 @@ main{max-width:800px;margin:0 auto;padding:48px 24px 100px}
     <button class="btn-s" id="cta-retry" onclick="resetGame()" style="display:none">&#9654; Try for Hidden Path</button>
     <button class="btn-s" onclick="resetGame()">Try Another Scenario</button>
   </div>
-  <p id="cta-shop" style="font-size:15px;line-height:1.6;text-align:center;max-width:620px;margin:24px auto 0"></p>
+  <div id="next-step"></div>
 </div>
 </main>
 
@@ -269,7 +282,7 @@ Your partner is in the doorway.`,
     {text:"We have a plan. Activate it. Everyone up, bags by the door, car in two minutes.",next:"s3_plan",score:22,logQ:"good",logEffect:"Your plan was made on a calm evening in September. That decision is paying off right now."},
     {text:"Our bushfire plan is to shelter in the interior bathroom — it is the safest room in the house.",next:"s3_shelter",score:-8,logQ:"bad",logEffect:"The Victorian Bushfires Royal Commission documented this exact decision. The outcome appears later in your story."},
     {text:"Start grabbing things — passports, medications, laptop, go room by room.",next:"s3_grab",score:7,logQ:"ok",logEffect:"No plan meant deciding under maximum pressure what mattered most. Some things were forgotten."},
-    {text:"Call 000 first — they will confirm whether we actually need to go.",next:"s3_000",score:3,logQ:"bad",logEffect:"Emergency lines were overwhelmed. 2 minutes 40 seconds on hold before a dispatcher said what the app already showed."}
+    {text:"Call 000 first — they will confirm whether we actually need to go.",next:"s3_000",score:3,logQ:"bad",learn:"warnings",logEffect:"Emergency lines were overwhelmed. 2 minutes 40 seconds on hold before a dispatcher said what the app already showed."}
   ]},
 
 // ── PATH B: KIDS FIRST ─────────────────────────────────────────────────────
@@ -457,7 +470,7 @@ You have an armful of things. No bag to put them in. The car keys are in your ja
 Research from the Bushfire CRC found that people without prepared fire plans were significantly more likely to delay under threatening conditions and to leave late — or not at all.`,
   choices:[
     {text:"Leave now — take what is in your arms. Keys must be somewhere.",next:"s4_late",score:10,logQ:"ok",logEffect:"You left with most of the important things. You found the keys in your jacket. You left."},
-    {text:"One more room — 90 more seconds — there are things you will need.",next:"s4_verylate",score:0,logQ:"bad",logEffect:"90 seconds put the fire front within 300 metres of your house as you finally got to the car."}
+    {text:"One more room — 90 more seconds — there are things you will need.",next:"s4_verylate",score:0,logQ:"bad",learn:"leave",logEffect:"90 seconds put the fire front within 300 metres of your house as you finally got to the car."}
   ]},
 
 // ── CALLED 000 ────────────────────────────────────────────────────────────
@@ -479,7 +492,7 @@ She tells you what the app showed you 2 minutes and 40 seconds ago.
 The NSW Bushfire Inquiry found consistent warning about delays caused by overloaded emergency lines during major fire events.`,
   choices:[
     {text:"Hang up. Tell the family to get in the car. Go.",next:"s4_late",score:8,logQ:"ok",logEffect:"2 minutes 40 seconds on hold. You still made it out. With a different window than you needed."},
-    {text:"Ask the dispatcher: is the Watch and Act likely to become Emergency Warning?",next:"s4_verylate",score:-5,logQ:"bad",logEffect:"She does not have that information. You spent another 90 seconds inside."}
+    {text:"Ask the dispatcher: is the Watch and Act likely to become Emergency Warning?",next:"s4_verylate",score:-5,logQ:"bad",learn:"warnings",logEffect:"She does not have that information. You spent another 90 seconds inside."}
   ]},
 
 // ── HOSE ──────────────────────────────────────────────────────────────────
@@ -861,7 +874,7 @@ The James Cook University Cyclone Testing Station has found that many Queensland
 Your house is one of those houses.`,
   choices:[
     {text:"Leave immediately — pack the car in the next fifteen minutes and go south",next:"s3_plan",score:22,logQ:"good",logEffect:"You left 22 minutes after Ray knocked. The Bruce Highway south was open and moving."},
-    {text:"Wait for the 9pm BOM update first — it might have weakened or shifted track",next:"s2_wait",score:2,logQ:"bad",logEffect:"The 9pm update showed further intensification and a track that had moved 20km closer."}
+    {text:"Wait for the 9pm BOM update first — it might have weakened or shifted track",next:"s2_wait",score:2,logQ:"bad",learn:"warnings",logEffect:"The 9pm update showed further intensification and a track that had moved 20km closer."}
   ]},
 
 s2b:{loc:"YOUR LIVING ROOM — 6:45PM",atmo:"critical",
@@ -1162,7 +1175,7 @@ You look at the note on the fridge.`,
   choices:[
     {text:"Open BOM and SES FloodSafe — set gauge alerts and watch it closely",next:"s2a",score:14,logQ:"good",logEffect:"You set alerts. At 7:30am the gauge jumped 40cm in 30 minutes. You were already watching."},
     {text:"Start moving things upstairs — furniture, electronics, documents",next:"s2b",score:12,logQ:"ok",logEffect:"Moving things upstairs was useful. But you didn't yet know whether the situation required you to leave."},
-    {text:"It's only Minor. Your street has handled Minor warnings before.",next:"s2c",score:0,logQ:"bad",logEffect:"The 2022 event started as a Minor warning too. It peaked two metres above the previous record."}
+    {text:"It's only Minor. Your street has handled Minor warnings before.",next:"s2c",score:0,logQ:"bad",learn:"floodRisk",logEffect:"The 2022 event started as a Minor warning too. It peaked two metres above the previous record."}
   ]},
 
 s2a:{loc:"BOM WEBSITE — 7:15AM",atmo:"tense",
@@ -1186,7 +1199,7 @@ Your street goes under at 9.5 metres. The gauge is at 9.1 metres and climbing.`,
   choices:[
     {text:"Leave now. The advisory says go. You have your note on the fridge.",next:"s3_hidden",score:22,logQ:"perfect",logEffect:"You left before the roads flooded. The note on the fridge worked exactly as intended."},
     {text:"Keep monitoring and preparing — wait until it looks more certain",next:"s3b",score:8,logQ:"ok",logEffect:"You watched the gauge for another two hours. By then the roads were affected."},
-    {text:"Get sandbags from the SES depot before the queue builds up",next:"s3c",score:4,logQ:"bad",logEffect:"The SES depot queue was 45 minutes. By the time you returned, the situation had overtaken the sandbags."}
+    {text:"Get sandbags from the SES depot before the queue builds up",next:"s3c",score:4,logQ:"bad",learn:"leave",logEffect:"The SES depot queue was 45 minutes. By the time you returned, the situation had overtaken the sandbags."}
   ]},
 
 s2b:{loc:"YOUR HOME — 9:00AM",atmo:"tense",
@@ -1203,7 +1216,7 @@ You look out the front window. Water is visible at the end of your street. Not m
 Your partner appears at the top of the stairs: how bad is it?`,
   choices:[
     {text:"Stop right now — everyone in the car and drive out while roads are still clear",next:"s3_urgent",score:16,logQ:"good",logEffect:"You drove through 20cm with no issues. An hour later that road was a river."},
-    {text:"Thirty more minutes — you are almost done moving everything important",next:"s3d",score:2,logQ:"bad",logEffect:"Thirty more minutes was thirty minutes too many. By then the car was compromised."}
+    {text:"Thirty more minutes — you are almost done moving everything important",next:"s3d",score:2,logQ:"bad",learn:"leave",logEffect:"Thirty more minutes was thirty minutes too many. By then the car was compromised."}
   ]},
 
 s2c:{loc:"YOUR KITCHEN — 10:20AM",atmo:"emergency",timer:15,
@@ -1223,7 +1236,7 @@ The UNSW Water Research Laboratory tested full-sized vehicles in real floodwater
 
 The water at your front gate is 20 centimetres. It was not there an hour ago.`,
   choices:[
-    {text:"Take the Patrol — it can handle 20cm. Drive out now.",next:"s3_4wd",score:-5,logQ:"bad",logEffect:"The Patrol handled 20cm. It did not handle what came next."},
+    {text:"Take the Patrol — it can handle 20cm. Drive out now.",next:"s3_4wd",score:-5,logQ:"bad",learn:"floodDrive",logEffect:"The Patrol handled 20cm. It did not handle what came next."},
     {text:"The car won't make it safely. Go to the second floor and call SES.",next:"s3f",score:14,logQ:"ok",logEffect:"Right call. Once water is in the street, vertical evacuation is the correct answer."}
   ]},
 
@@ -1303,7 +1316,7 @@ Driving is no longer safe.
 The UNSW Water Research Laboratory established through real-vehicle testing that a standard sedan loses traction and begins moving laterally at approximately 30cm of moving water. At 40cm, control is essentially lost. The car you can see from your window is at the limit of what any vehicle can safely navigate — and the current is still rising.`,
   choices:[
     {text:"Driving is too dangerous — second floor, call SES 132 500",next:"s3f",score:14,logQ:"ok",logEffect:"Right call. Vertical evacuation was the correct answer once the water arrived."},
-    {text:"The Patrol can still get through 40cm. Try to drive out.",next:"s3_4wd",score:-5,logQ:"bad",logEffect:"A 2.5 tonne Nissan Patrol becomes unstable at 45cm of moving water. The UNSW research established this with a real vehicle."}
+    {text:"The Patrol can still get through 40cm. Try to drive out.",next:"s3_4wd",score:-5,logQ:"bad",learn:"floodDrive",logEffect:"A 2.5 tonne Nissan Patrol becomes unstable at 45cm of moving water. The UNSW research established this with a real vehicle."}
   ]},
 
 s3c:{loc:"SES SANDBAG DEPOT — 8:00AM",atmo:"tense",
@@ -1351,7 +1364,7 @@ The Patrol moves sideways. Not much. But it moves.
 
 You can feel it.`,
   choices:[
-    {text:"Get everyone out of the vehicle immediately — move to high ground on foot",next:"out_critical_4wd",score:4,logQ:"bad",logEffect:"You got out. The Patrol was found 80 metres downstream. Driving into floodwater is the leading cause of flood deaths in Australia."}
+    {text:"Get everyone out of the vehicle immediately — move to high ground on foot",next:"out_critical_4wd",score:4,logQ:"bad",learn:"floodDrive",logEffect:"You got out. The Patrol was found 80 metres downstream. Driving into floodwater is the leading cause of flood deaths in Australia."}
   ]},
 
 s3f:{loc:"YOUR SECOND FLOOR — VARIABLE TIME",atmo:"tense",
@@ -1509,7 +1522,7 @@ Signal is still strong. It has been 20 minutes.`,
   choices:[
     {text:"Get ice from the supermarket now while the car and signal both work",next:"s3_ice",score:18,logQ:"good",logEffect:"You got ice. 20 minutes round trip. Signal dropped partway back. The cooler bag bought you 8 hours."},
     {text:"Check cash situation first — if everything fails you need cash",next:"s3_cash",score:14,logQ:"good",logEffect:"You had $80 in the house. You used $60 of it at the petrol station that still had a manual till."},
-    {text:"The house will cool down tonight — monitor and manage it here",next:"s3_wait",score:2,logQ:"bad",logEffect:"The house peaked at 37°C inside before midnight. Once the fridge warmed up, the insulin was at risk."}
+    {text:"The house will cool down tonight — monitor and manage it here",next:"s3_wait",score:2,logQ:"bad",learn:"meds",logEffect:"The house peaked at 37°C inside before midnight. Once the fridge warmed up, the insulin was at risk."}
   ]},
 
 s2b:{loc:"YOUR PHONE — 4:10PM",atmo:"tense",
@@ -1610,7 +1623,7 @@ The AEMO report on the 2016 SA outage documented simultaneous loss of EFTPOS ter
 $80 is not nothing. It buys ice and basic supplies. But the ATMs are offline, and you cannot top up.`,
   choices:[
     {text:"Drive to the supermarket — get ice for the insulin before signal and roads are affected",next:"s3_ice",score:16,logQ:"good",logEffect:"$60 at the supermarket. Ice, cold packs, a lantern. Cash covered it."},
-    {text:"Stay home and manage the insulin situation with what you have",next:"s3_wait",score:2,logQ:"bad",logEffect:"Without ice, the cooler could not maintain safe temperature as the house heated through the evening."}
+    {text:"Stay home and manage the insulin situation with what you have",next:"s3_wait",score:2,logQ:"bad",learn:"meds",logEffect:"Without ice, the cooler could not maintain safe temperature as the house heated through the evening."}
   ]},
 
 s3_wait:{loc:"YOUR KITCHEN — EVENING",atmo:"critical",
@@ -1630,7 +1643,7 @@ Your mother-in-law takes her evening dose from the compromised vial.
 
 The consequences of degraded insulin are not immediate. They may not appear for 12-24 hours.`,
   choices:[
-    {text:"Call the hospital — explain the situation and ask for guidance",next:"out_critical_insulin",score:6,logQ:"bad",logEffect:"Signal was intermittent. You got through on the fourth attempt. The hospital advised monitoring for hyperglycaemia symptoms. A very difficult night."}
+    {text:"Call the hospital — explain the situation and ask for guidance",next:"out_critical_insulin",score:6,logQ:"bad",learn:"meds",logEffect:"Signal was intermittent. You got through on the fourth attempt. The hospital advised monitoring for hyperglycaemia symptoms. A very difficult night."}
   ]},
 
 s3_supplies:{loc:"SUPERMARKET — 4:35PM",atmo:"tense",
@@ -1756,6 +1769,9 @@ let G = {
   timerID: null, timerVal: 0, timerMax: 0, typeID: null
 };
 
+// The wiki guide for each scenario, used unless a choice names its own (learn:"...")
+const SCENARIO_GUIDE = { bushfire:'bushfire', flood:'flood', cyclone:'cyclone', blackout:'power' };
+
 const TIERS = {
   perfect:    { icon:'⭐', label:'PERFECTLY PREPARED', title:'Textbook Response' },
   prepared:   { icon:'🛡️', label:'PREPARED',           title:'Well Handled' },
@@ -1836,7 +1852,8 @@ function choose(choice, sc) {
       sit: sc.logSit || '',
       choiceText: choice.text,
       effect: choice.logEffect || '',
-      quality: choice.logQ || 'ok'
+      quality: choice.logQ || 'ok',
+      learn: choice.learn || SCENARIO_GUIDE[Object.keys(SCENARIOS).find(k => SCENARIOS[k] === G.scenario)]
     });
   }
 
@@ -1943,7 +1960,7 @@ function showOutcome(id) {
   const logEl = document.getElementById('story-log');
   logEl.innerHTML = G.log.map(entry => {
     const dot = entry.quality === 'perfect' ? '★' : entry.quality === 'good' ? '✓' : entry.quality === 'bad' ? '✗' : '→';
-    return '<div class="story-entry"><div class="story-dot ' + entry.quality + '">' + dot + '</div><div class="story-content"><div class="story-time">' + entry.time + '</div><div class="story-sit">' + entry.sit + '</div><div class="story-choice">You chose: &ldquo;' + entry.choiceText + '&rdquo;</div>' + (entry.effect ? '<div class="story-effect">' + entry.effect + '</div>' : '') + '</div></div>';
+    return '<div class="story-entry"><div class="story-dot ' + entry.quality + '">' + dot + '</div><div class="story-content"><div class="story-time">' + entry.time + '</div><div class="story-sit">' + entry.sit + '</div><div class="story-choice">You chose: &ldquo;' + entry.choiceText + '&rdquo;</div>' + (entry.effect ? '<div class="story-effect">' + entry.effect + '</div>' : '') + (entry.quality === 'bad' && window.SSNext ? '<div class="story-learn">Learn why: ' + SSNext.guideLink(entry.learn) + '</div>' : '') + '</div></div>';
   }).join('');
 
   const lessons = sc.lessons || ['Build a 72-hour emergency kit', 'Know your local evacuation zones', 'Have a family emergency plan', 'Store emergency food and water at home'];
@@ -1967,16 +1984,23 @@ function showOutcome(id) {
     retryBtn.style.display = 'none';
   }
 
-  // One quiet product line that suits the scenario
   const scenKey = Object.keys(SCENARIOS).find(k => SCENARIOS[k] === G.scenario) || '';
-  const kit = {
-    bushfire: { before: 'Need something by the door? The', name: 'Tactical Tin', after: 'has food, water and first aid, and fits in the car.', url: 'https://survivalstorehouse.com.au/product/tactical-tin-plus' },
-    flood:    { before: 'Could you be cut off for a few days? The', name: 'Ready Kit', after: 'has long-life food, 4 litres of water and first aid.', url: 'https://survivalstorehouse.com.au/product/the-ready-kit' },
-    cyclone:  { before: 'Getting ready before the season? The', name: 'Battle Box', after: 'keeps food, water and first aid in one waterproof tin.', url: 'https://survivalstorehouse.com.au/product/battle-box-long-term-survival-kit-in-authentic-military-ammo' },
-    blackout: { before: 'Want food that needs no fridge or stove? Our', name: 'long-life biscuits', after: 'keep until 2045.', url: 'https://survivalstorehouse.com.au/product/24-pack-high-energy-biscuits-2045-expiry-date' },
-  }[scenKey];
-  document.getElementById('cta-shop').innerHTML = kit
-    ? kit.before + ' <a href="' + kit.url + '" target="_blank" rel="noopener" style="color:var(--gt)">' + kit.name + '</a> ' + kit.after : '';
+  const poor = G.log.filter(e => e.quality === 'bad');
+  const gear = window.SSNext ? {
+    bushfire: 'The ' + SSNext.gear.tin + ' has food, water and first aid, and fits in the car.',
+    flood:    'The ' + SSNext.gear.ready + ' has long-life food, 4 litres of water and first aid.',
+    cyclone:  'The ' + SSNext.gear.box + ' keeps food, water and first aid in one waterproof tin.',
+    blackout: 'Our ' + SSNext.gear.biscuits + ' need no fridge or stove, and keep until 2045.',
+  }[scenKey] : '';
+  window.SSNext?.done('scenario');
+  window.SSNext?.show('next-step', {
+    learned: poor.length
+      ? (poor.length === 1 ? 'One choice is' : poor.length + ' choices are') + ' worth another look. The “Learn why” links in your story explain them.'
+      : 'Good choices. Most of them were easier because they were decided early.',
+    guides: [...poor.map(e => e.learn), SCENARIO_GUIDE[scenKey], 'leave'],
+    next: ['plan_builder.html', 'Plan Builder', 'helps you decide all this before the day.'],
+    gear
+  });
 
   // ── Track completed scenarios in localStorage ───────────────────
   try {

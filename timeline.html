@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Australian Emergency Timeline — Survival Storehouse</title>
+<meta name="description" content="Major Australian fires, floods, cyclones and heatwaves since 2003, and what each one teaches about being ready.">
+<link rel="canonical" href="https://tools.survivalstorehouse.com/timeline.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Survival Storehouse Australia">
+<meta property="og:title" content="Australian Disaster History">
+<meta property="og:description" content="Major Australian fires, floods, cyclones and heatwaves since 2003, and what each one teaches about being ready.">
+<meta property="og:url" content="https://tools.survivalstorehouse.com/timeline.html">
+<meta property="og:image" content="https://tools.survivalstorehouse.com/share-timeline.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -337,6 +348,7 @@
     .event-spacer { display: none; }
   }
 </style>
+<script src="next-step.js"></script>
 <script defer src="track.js"></script>
 </head>
 <body>
@@ -372,6 +384,8 @@
   </div>
 
   <div class="timeline" id="timeline"></div>
+
+  <div id="next-step"></div>
 
   <div class="footer-cta">
     <div class="footer-cta-title">Australia's next emergency<br><span>is already coming.</span></div>
@@ -467,7 +481,7 @@ const events = [
     stats: [{ n:'24hrs', l:'Before shelves emptied' }, { n:'112 days', l:'Melbourne\'s longest lockdown' }, { n:'Millions', l:'Australians isolated' }],
     desc: 'COVID-19 was the emergency that turned mainstream Australians into preppers. Within 24 hours of the pandemic declaration, supermarket shelves were stripped of toilet paper, pasta, rice and canned goods. Lockdowns came with hours of notice. For the first time, millions of ordinary Australians understood what it felt like to be unable to leave home and running out of supplies.',
     lessons: ['A two-week food and supply buffer protects against any supply disruption', 'Long shelf life food is not just for survivalists — it\'s basic household insurance', 'Lockdowns can happen with very little notice — be ready to shelter in place', 'Medications, prescription supplies and cash need to be stockpiled'],
-    wiki: 'https://wiki.survivalstorehouse.com/wiki/Supply_Chain_Disruptions',
+    wiki: 'https://wiki.survivalstorehouse.com/wiki/Preparing_for_Supply_Chain_Disruptions_and_Shortages',
     shop: 'https://survivalstorehouse.com.au/product/24-pack-high-energy-biscuits-2045-expiry-date'
   },
   {
@@ -479,7 +493,7 @@ const events = [
     stats: [{ n:'20+', l:'Lives lost' }, { n:'13,000+', l:'Homes damaged' }, { n:'$4.3B', l:'Insured losses' }],
     desc: 'A slow-moving low pressure system brought catastrophic rainfall across South-East Queensland and Northern NSW. The river at Lismore peaked at about 14.4 metres, around two metres above the old record, and swamped the levee. Thousands of residents were stranded. The community-led rescue effort — with residents using kayaks and boats to reach trapped neighbours — became the defining image of the disaster.',
     lessons: ['Community networks save lives when emergency services are overwhelmed', 'Know how to signal for help if trapped — whistle, bright clothing, mirror', 'Melioidosis risk rises sharply after flooding — wear boots and cover cuts', 'Lismore had flooded before — know your area\'s flood history before buying or renting'],
-    wiki: 'https://wiki.survivalstorehouse.com/wiki/Melioidosis_-_What_It_Is_and_How_to_Stay_Safe_After_Flooding',
+    wiki: 'https://wiki.survivalstorehouse.com/wiki/Melioidosis_What_It_Is_and_How_to_Stay_Safe_After_Flooding',
     shop: 'https://survivalstorehouse.com.au/product/the-ready-kit'
   },
   {
@@ -527,7 +541,7 @@ const events = [
     stats: [{ n:'653', l:'Stations missing a fuel type before Easter' }, { n:'1 in 5', l:'Barrels of the world\'s oil use Hormuz' }, { n:'42 days', l:'Petrol cover, 24 November 2026' }],
     desc: 'Conflict in the Middle East closed the Strait of Hormuz and set off a global energy shock. Before Easter, 653 of Australia\'s 8,000 or so service stations were missing at least one type of fuel, made worse by panic buying. Supplies recovered, but reserves are still thin: in late November the country held about 42 days of petrol and 33 days of diesel.',
     lessons: ['The Strait of Hormuz carries one-fifth of the world\'s oil — its closure affects Australia directly', 'Australia\'s fuel reserves are thin — keep your tank above half full', 'Panic buying accelerates shortages — having supplies already means you don\'t need to panic buy', 'A fuel crisis becomes a food crisis within days — long shelf life food is your buffer'],
-    wiki: 'https://wiki.survivalstorehouse.com/wiki/Australia_Fuel_Shortage_Practical_Household_Guide',
+    wiki: 'https://wiki.survivalstorehouse.com/wiki/Australia_Fuel_Shortage_%E2%80%94_A_Practical_Household_Guide',
     shop: 'https://survivalstorehouse.com.au/product/24-pack-high-energy-biscuits-2045-expiry-date'
   },
 ];
@@ -593,6 +607,13 @@ function render(filtered) {
   });
 }
 
+window.SSNext?.show('next-step', {
+  learned: 'The same lessons keep coming up: leave early, never drive into floodwater, and decide what you will do before the day.',
+  guides: ['research', 'leave', 'floodDrive'],
+  next: ['scenario.html', 'Survival Simulator', 'puts you in the middle of one, to see what you would do.'],
+  gear: 'Start small. The ' + SSNext.gear.taster + ' is a cheap way to try long-life food.'
+});
+
 // Name the product, so people know where the link goes.
 function shopLabel(url) {
   if (url.includes('tactical-tin')) return 'Tactical Tin: small enough for the car';
@@ -604,6 +625,7 @@ function shopLabel(url) {
 
 function toggleCard(card) {
   card.classList.toggle('expanded');
+  window.SSNext?.done('timeline');
 }
 
 function filter(type, btn) {
