@@ -197,7 +197,7 @@
     <button class="btn-print" onclick="doPrint()">🖨 Print My Checklist</button>
     <button class="btn-reset" onclick="resetAll()">Reset</button>
   </div>
-  <a class="btn-quiz" href="https://survivalstorehouse.com/kit-finder" target="_blank">← Not sure which kit you need? Take our 60-second quiz</a>
+  <a class="btn-quiz" href="kit_builder.html">← Not sure which kit you need? Take our 60-second quiz</a>
 </div>
 
 <!-- PRINT AREA -->
@@ -241,7 +241,7 @@ const cats = [
     { n:'Spare phone charger cables', t:'USB-C and Lightning as applicable', e:false },
     { n:'Whistle', t:'To signal for help without needing power', e:false },
     { n:'UHF CB radio (handheld)', t:'Useful for rural areas without mobile signal', e:false },
-    { n:'Survival Storehouse App — content cached', t:'Offline survival guides, maps and documents. Download at survivalstorehouse.com/app', e:false },
+    { n:'Survival Storehouse App — content cached', t:'Offline survival guides, maps and documents. Download at survivalstorehouse.com.au/app', e:false },
   ]},
   { icon:'🏕️', name:'Shelter & Warmth', items:[
     { n:'Emergency sleeping bags or thermal blankets', t:'One per person', e:true },
@@ -441,12 +441,12 @@ function doPrint() {
   ${gaps.length?`<div class="gaps-box"><div class="gaps-title">Items still needed (${gaps.length} remaining)</div>
     <ul class="gaps-grid">${gaps.slice(0,20).map(g=>`<li>${g.n}</li>`).join('')}</ul></div>`
     :'<div style="color:#1a3a2a;font-weight:700;font-size:12px;margin-bottom:12px">&#10003; All items checked &mdash; your kit is complete!</div>'}
-  <div class="app-note"><strong>&#128242; Survival Storehouse App:</strong> Cache this checklist and 200+ Australian survival guides to your phone for offline access &mdash; no signal needed. Download at survivalstorehouse.com/app &middot; App Store (iPhone) &middot; Google Play (Android)</div>
+  <div class="app-note"><strong>&#128242; Survival Storehouse App:</strong> Cache this checklist and 200+ Australian survival guides to your phone for offline access &mdash; no signal needed. Download at survivalstorehouse.com.au/app &middot; App Store (iPhone) &middot; Google Play (Android)</div>
   ${catsHtml}
   <div class="footer">
     <div class="footer-l"><strong>Survival Storehouse Australia</strong> &middot; Australian owned since 2009 &middot; Erina, NSW Central Coast<br>
-    survivalstorehouse.com &middot; sales@survivalstorehouse.com &middot; +61 403 517 622</div>
-    <div class="footer-r">Free shipping Australia-wide<br>wiki.survivalstorehouse.com<br>survivalstorehouse.com/app</div>
+    survivalstorehouse.com.au &middot; sales@survivalstorehouse.com &middot; +61 403 517 622</div>
+    <div class="footer-r">Free shipping Australia-wide<br>wiki.survivalstorehouse.com<br>survivalstorehouse.com.au/app</div>
   </div>
   <script>window.onload=function(){window.print();}<\/script>
   </body></html>`;

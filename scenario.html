@@ -183,10 +183,10 @@ main{max-width:800px;margin:0 auto;padding:48px 24px 100px}
     <a href="https://tools.survivalstorehouse.com/plan_builder.html" class="btn-p" style="background:rgba(82,183,136,.15);border-color:rgba(82,183,136,.4);color:var(--gt)">&#128196; Build Your Emergency Plan</a>
     <button class="btn-s" id="cta-share" onclick="shareResult()" style="display:none">&#128279; Share My Result</button>
     <a href="https://tools.survivalstorehouse.com/checklist.html" class="btn-p">Check Your 72-Hr Kit</a>
-    <a href="https://survivalstorehouse.com.au/shop" class="btn-p amber" id="cta-shop" target="_blank" rel="noopener">Shop Survival Gear</a>
     <button class="btn-s" id="cta-retry" onclick="resetGame()" style="display:none">&#9654; Try for Hidden Path</button>
     <button class="btn-s" onclick="resetGame()">Try Another Scenario</button>
   </div>
+  <p id="cta-shop" style="font-size:15px;line-height:1.6;text-align:center;max-width:620px;margin:24px auto 0"></p>
 </div>
 </main>
 
@@ -1952,7 +1952,6 @@ function showOutcome(id) {
   ).join('');
 
   // ── Personalise CTAs based on outcome ─────────────────────────
-  const shopBtn = document.getElementById('cta-shop');
   const retryBtn = document.getElementById('cta-retry');
 
   // Show "Try for Hidden Path" on non-perfect outcomes
@@ -1968,18 +1967,16 @@ function showOutcome(id) {
     retryBtn.style.display = 'none';
   }
 
-  // Personalise shop CTA to scenario
+  // One quiet product line that suits the scenario
   const scenKey = Object.keys(SCENARIOS).find(k => SCENARIOS[k] === G.scenario) || '';
-  const shopLinks = {
-    bushfire: { text: 'Shop Bushfire Kits', url: 'https://survivalstorehouse.com.au/shop' },
-    flood:    { text: 'Shop Emergency Kits', url: 'https://survivalstorehouse.com.au/shop' },
-    cyclone:  { text: 'Shop Cyclone Kits', url: 'https://survivalstorehouse.com.au/shop' },
-    blackout: { text: 'Shop Power Outage Kits', url: 'https://survivalstorehouse.com.au/shop' },
-  };
-  if (shopLinks[scenKey]) {
-    shopBtn.textContent = shopLinks[scenKey].text;
-    shopBtn.href = shopLinks[scenKey].url;
-  }
+  const kit = {
+    bushfire: { before: 'Need something by the door? The', name: 'Tactical Tin', after: 'has food, water and first aid, and fits in the car.', url: 'https://survivalstorehouse.com.au/product/tactical-tin-plus' },
+    flood:    { before: 'Could you be cut off for a few days? The', name: 'Ready Kit', after: 'has long-life food, 4 litres of water and first aid.', url: 'https://survivalstorehouse.com.au/product/the-ready-kit' },
+    cyclone:  { before: 'Getting ready before the season? The', name: 'Battle Box', after: 'keeps food, water and first aid in one waterproof tin.', url: 'https://survivalstorehouse.com.au/product/battle-box-long-term-survival-kit-in-authentic-military-ammo' },
+    blackout: { before: 'Want food that needs no fridge or stove? Our', name: 'long-life biscuits', after: 'keep until 2045.', url: 'https://survivalstorehouse.com.au/product/24-pack-high-energy-biscuits-2045-expiry-date' },
+  }[scenKey];
+  document.getElementById('cta-shop').innerHTML = kit
+    ? kit.before + ' <a href="' + kit.url + '" target="_blank" rel="noopener" style="color:var(--gt)">' + kit.name + '</a> ' + kit.after : '';
 
   // ── Track completed scenarios in localStorage ───────────────────
   try {

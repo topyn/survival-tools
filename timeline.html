@@ -377,7 +377,7 @@
     <div class="footer-cta-title">Australia's next emergency<br><span>is already coming.</span></div>
     <p class="footer-cta-sub">Every event on this timeline caught most Australians unprepared. Don't wait for the next one.</p>
     <div class="cta-btns">
-      <a href="https://survivalstorehouse.com/kit-finder" class="btn btn-primary">Find My Kit →</a>
+      <a href="kit_builder.html" class="btn btn-primary">Find My Kit →</a>
       <a href="checklist.html" class="btn btn-secondary">Check My Readiness</a>
     </div>
   </div>
@@ -492,7 +492,7 @@ const events = [
     desc: 'Ellie crossed the Northern Territory coast as a weak cyclone just before Christmas 2022, then moved into Western Australia. In early January 2023 the Fitzroy River reached its highest level on record at Fitzroy Crossing, cutting off the town and many nearby communities. Defence aircraft helped move people and supplies.',
     lessons: ['Remote communities need months of supplies, not days', 'Water purification is essential when floodwater contaminates local supplies', 'Communication equipment is as critical as food and water in remote areas', 'Plan for at least 30 days of supplies if you live or travel in remote Australia'],
     wiki: 'https://wiki.survivalstorehouse.com/wiki/Outback_Travel_Essentials',
-    shop: 'https://survivalstorehouse.com.au/shop'
+    shop: 'https://survivalstorehouse.com.au/product/24-pack-high-energy-biscuits-2045-expiry-date'
   },
   {
     year: 2023,
@@ -581,7 +581,7 @@ function render(filtered) {
           <div class="lessons">${lessonsHtml}</div>
           <div class="event-links">
             <a href="${ev.wiki}" class="event-link wiki" target="_blank">📖 Read Wiki Guide</a>
-            <a href="${ev.shop}" class="event-link shop" target="_blank">🛒 Shop Relevant Kit</a>
+            <a href="${ev.shop}" class="event-link shop" target="_blank">🛒 ${shopLabel(ev.shop)}</a>
           </div>
         </div>
       </div>
@@ -591,6 +591,15 @@ function render(filtered) {
     tl.appendChild(div);
     side++;
   });
+}
+
+// Name the product, so people know where the link goes.
+function shopLabel(url) {
+  if (url.includes('tactical-tin')) return 'Tactical Tin: small enough for the car';
+  if (url.includes('the-ready-kit')) return 'Ready Kit: food, water and first aid';
+  if (url.includes('battle-box')) return 'Battle Box: food and water in a tin';
+  if (url.includes('biscuits')) return 'Long-life biscuits: keep until 2045';
+  return 'See our kits';
 }
 
 function toggleCard(card) {
