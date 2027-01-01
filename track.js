@@ -16,12 +16,12 @@
  *    survivalstorehouse.com, "direct" when opened on tools.survivalstorehouse.com.
  */
 (function () {
-  var CF_BEACON_TOKEN = ''; // ← paste the Cloudflare Web Analytics token here
+  var CF_BEACON_TOKEN = 'ed484d6f5b8b437189c7542176ad1350'; // public by design (Cloudflare Web Analytics, added 1 Jan 2027)
   var APPLE_PROVIDER_TOKEN = ''; // ← optional: App Store Connect "pt" value
 
   if (CF_BEACON_TOKEN) {
     var s = document.createElement('script');
-    s.defer = true;
+    s.type = 'module'; // as in Cloudflare's own snippet
     s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
     s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_BEACON_TOKEN }));
     document.head.appendChild(s);
